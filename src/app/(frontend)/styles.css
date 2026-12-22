@@ -1931,3 +1931,7 @@ body {
   }
 }
 
+.site-header:has(+ .site-main .ed-hero):not(.is-scrolled):not(.is-open) {
+  box-shadow: none;
+}
+

@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import type { Metadata } from 'next'
 import config from '@/payload.config'
-import BlockRenderer from './components/BlockRenderer'
+import { getActiveTemplate } from './templates/registry'
 
 async function getHomePage() {
   const payload = await getPayload({ config })
@@ -36,10 +36,11 @@ export default async function HomePage() {
   const page = await getHomePage()
 
   if (!page) notFound()
+  const { Page } = await getActiveTemplate()
 
   return (
     <div className="cms-page-shell">
-      <BlockRenderer blocks={page.layout} />
+      <Page blocks={page.layout || []} />
     </div>
   )
 }

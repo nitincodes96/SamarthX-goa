@@ -107,11 +107,13 @@ export interface Config {
     'site-settings': SiteSetting;
     header: Header;
     footer: Footer;
+    'template-settings': TemplateSetting;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
+    'template-settings': TemplateSettingsSelect<false> | TemplateSettingsSelect<true>;
   };
   locale: null;
   user: User;
@@ -2473,6 +2475,7 @@ export interface Form {
             name: string;
             label?: string | null;
             width?: number | null;
+            placeholder?: string | null;
             required?: boolean | null;
             id?: string | null;
             blockName?: string | null;
@@ -2503,6 +2506,7 @@ export interface Form {
             label?: string | null;
             width?: number | null;
             defaultValue?: number | null;
+            placeholder?: string | null;
             required?: boolean | null;
             id?: string | null;
             blockName?: string | null;
@@ -2540,6 +2544,7 @@ export interface Form {
             label?: string | null;
             width?: number | null;
             defaultValue?: string | null;
+            placeholder?: string | null;
             required?: boolean | null;
             id?: string | null;
             blockName?: string | null;
@@ -2550,6 +2555,7 @@ export interface Form {
             label?: string | null;
             width?: number | null;
             defaultValue?: string | null;
+            placeholder?: string | null;
             required?: boolean | null;
             id?: string | null;
             blockName?: string | null;
@@ -4664,6 +4670,7 @@ export interface FormsSelect<T extends boolean = true> {
               name?: T;
               label?: T;
               width?: T;
+              placeholder?: T;
               required?: T;
               id?: T;
               blockName?: T;
@@ -4682,6 +4689,7 @@ export interface FormsSelect<T extends boolean = true> {
               label?: T;
               width?: T;
               defaultValue?: T;
+              placeholder?: T;
               required?: T;
               id?: T;
               blockName?: T;
@@ -4722,6 +4730,7 @@ export interface FormsSelect<T extends boolean = true> {
               label?: T;
               width?: T;
               defaultValue?: T;
+              placeholder?: T;
               required?: T;
               id?: T;
               blockName?: T;
@@ -4733,6 +4742,7 @@ export interface FormsSelect<T extends boolean = true> {
               label?: T;
               width?: T;
               defaultValue?: T;
+              placeholder?: T;
               required?: T;
               id?: T;
               blockName?: T;
@@ -5069,6 +5079,31 @@ export interface Footer {
   createdAt?: string | null;
 }
 /**
+ * Choose how the website looks. Every template shows the same content with a different layout and design.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "template-settings".
+ */
+export interface TemplateSetting {
+  id: number;
+  /**
+   * Super admin only. When on, school admins of this department can change the active template.
+   */
+  allowTemplateSwitching?: boolean | null;
+  /**
+   * The design used across the website. Locked unless a super admin has allowed template switching.
+   */
+  activeTemplate: 'template-01';
+  template01?: {
+    /**
+     * Leave empty to use the built-in campus illustration. To replace it, upload an .svg file; other image formats are not accepted.
+     */
+    heroIllustration?: (number | null) | Media;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings_select".
  */
@@ -5218,6 +5253,22 @@ export interface FooterSelect<T extends boolean = true> {
         enabled?: T;
         label?: T;
         count?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "template-settings_select".
+ */
+export interface TemplateSettingsSelect<T extends boolean = true> {
+  allowTemplateSwitching?: T;
+  activeTemplate?: T;
+  template01?:
+    | T
+    | {
+        heroIllustration?: T;
       };
   updatedAt?: T;
   createdAt?: T;

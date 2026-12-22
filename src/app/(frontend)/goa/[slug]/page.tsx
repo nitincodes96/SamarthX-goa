@@ -5,6 +5,7 @@ import type { Metadata } from 'next'
 import config from '@/payload.config'
 import BlockRenderer from '../../components/BlockRenderer'
 import PageBanner from '../../components/PageBanner'
+import { getActiveTemplate } from '../../templates/registry'
 
 interface PageProps {
   params: Promise<{ slug: string }>
@@ -42,6 +43,15 @@ export default async function DynamicPage({ params }: PageProps) {
   const page = await getPage(slug)
 
   if (!page) notFound()
+
+  const { Page, designsPage } = await getActiveTemplate()
+  if (designsPage?.(slug) ?? true) {
+    return (
+      <div className="cms-page-shell">
+        <Page blocks={page.layout || []} title={page.title} />
+      </div>
+    )
+  }
 
   return (
     <div className="cms-page-shell">

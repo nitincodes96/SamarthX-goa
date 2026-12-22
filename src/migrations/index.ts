@@ -30,6 +30,9 @@ import * as migration_20260718_095951_add_stats_bar_description from './20260718
 import * as migration_20260718_100312_newsupdates_richtext_heading from './20260718_100312_newsupdates_richtext_heading';
 import * as migration_20260718_112609_add_team_page from './20260718_112609_add_team_page';
 import * as migration_20260722_103955_add_document_list_block from './20260722_103955_add_document_list_block';
+import * as migration_20261221_061208_add_form_field_placeholders from './20261221_061208_add_form_field_placeholders';
+import * as migration_20261222_052830_add_template_settings from './20261222_052830_add_template_settings';
+import * as migration_20261222_054121_rename_editorial_to_template_01 from './20261222_054121_rename_editorial_to_template_01';
 
 export const migrations = [
   {
@@ -190,6 +193,21 @@ export const migrations = [
   {
     up: migration_20260722_103955_add_document_list_block.up,
     down: migration_20260722_103955_add_document_list_block.down,
-    name: '20260722_103955_add_document_list_block'
+    name: '20260722_103955_add_document_list_block',
+  },
+  {
+    up: migration_20261221_061208_add_form_field_placeholders.up,
+    down: migration_20261221_061208_add_form_field_placeholders.down,
+    name: '20261221_061208_add_form_field_placeholders',
+  },
+  {
+    up: migration_20261222_052830_add_template_settings.up,
+    down: migration_20261222_052830_add_template_settings.down,
+    name: '20261222_052830_add_template_settings',
+  },
+  {
+    up: migration_20261222_054121_rename_editorial_to_template_01.up,
+    down: migration_20261222_054121_rename_editorial_to_template_01.down,
+    name: '20261222_054121_rename_editorial_to_template_01'
   },
 ];

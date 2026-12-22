@@ -1,5 +1,5 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
-import { formBuilderPlugin } from '@payloadcms/plugin-form-builder'
+import { fields as formFields, formBuilderPlugin } from '@payloadcms/plugin-form-builder'
 import {
   AlignFeature,
   lexicalEditor,
@@ -8,7 +8,7 @@ import {
 } from '@payloadcms/richtext-lexical'
 import { HighlightColorFeature, TextColorFeature } from 'payloadcms-lexical-ext'
 import path from 'path'
-import { buildConfig } from 'payload'
+import { buildConfig, type Block, type Field } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
@@ -23,6 +23,17 @@ import { JobApplications } from './collections/JobApplications'
 import { SiteSettings } from './globals/SiteSettings'
 import { Header } from './globals/Header'
 import { Footer } from './globals/Footer'
+import { TemplateSettings } from './globals/TemplateSettings'
+
+// The form builder only offers a placeholder on select fields. Add one, as a
+// full-width row above "Required", to the other fields that can show it.
+function withPlaceholder(block: Block): Block {
+  const placeholder: Field = { name: 'placeholder', type: 'text', label: 'Placeholder' }
+  const fields = [...block.fields]
+  const at = fields.findIndex((field) => 'name' in field && field.name === 'required')
+  fields.splice(at === -1 ? fields.length : at, 0, { type: 'row', fields: [placeholder] })
+  return { ...block, fields }
+}
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -67,7 +78,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Media, Pages, News, Blogs, TeamPage, Resumes, JobApplications],
-  globals: [SiteSettings, Header, Footer],
+  globals: [SiteSettings, Header, Footer, TemplateSettings],
   editor: lexicalEditor({
     features: ({ defaultFeatures }) => [
       ...defaultFeatures,
@@ -181,6 +192,10 @@ export default buildConfig({
           ],
         } as any,
         payment: false,
+        text: withPlaceholder(formFields.text as Block),
+        textarea: withPlaceholder(formFields.textarea as Block),
+        email: withPlaceholder(formFields.email as Block),
+        number: withPlaceholder(formFields.number as Block),
       },
       formOverrides: {
         fields: ({ defaultFields }) => {

@@ -93,7 +93,7 @@ export default function SignupPage() {
         <form onSubmit={handleSubmit} className="auth-form">
           <label className="auth-form__field">
             <span className="auth-form__label">Full Name</span>
-            <input name="fullName" type="text" value={form.fullName} onChange={handleChange} placeholder="Applicant's Full Name" required className="auth-form__input" />
+            <input name="fullName" type="text" value={form.fullName} onChange={handleChange} placeholder='Applicant Full Name' required className="auth-form__input" />
           </label>
 
           <label className="auth-form__field">

@@ -1,0 +1,13 @@
+/* Template 04 — not built yet.
+
+   This template's own stylesheet. Scope every rule to the template with
+   :where([data-template="template-04"]) (the attribute the layout puts on <body>
+   for the active template), so these styles never reach another template.
+
+   To build this template, copy the structure of template-01:
+   index.ts (Header, Footer, Page renderer, and `import './styles.css'`),
+   then add 'template-04' to src/templates/catalog.ts and registry.ts, and create a migration.
+*/
+
+:where([data-template="template-04"]) {
+}

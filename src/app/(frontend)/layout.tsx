@@ -3,8 +3,7 @@ import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google'
 import type { Metadata } from 'next'
 import config from '@/payload.config'
 import { getPayload } from '@/lib/payload'
-import Header from './components/Header'
-import Footer from './components/Footer'
+import { getActiveTemplate } from './templates/registry'
 import './styles.css'
 
 export const dynamic = 'force-dynamic'
@@ -57,6 +56,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
   const headerData = await payload.findGlobal({ slug: 'header' as any, depth: 2 })
   const footerData = await payload.findGlobal({ slug: 'footer' as any })
   const siteSettings = await payload.findGlobal({ slug: 'site-settings' as any })
+  const { slug: template, Header, Footer } = await getActiveTemplate()
 
   const primaryColor = siteSettings?.themeColors?.primaryColor || '#1E40AF'
   const secondaryColor = siteSettings?.themeColors?.secondaryColor || '#9333EA'
@@ -78,7 +78,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
 
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} ${plusJakarta.variable}`}>
-      <body className="flex flex-col min-h-screen" style={themeStyle}>
+      <body className="flex flex-col min-h-screen" style={themeStyle} data-template={template}>
         <Header data={headerData} />
         <main className="site-main flex-1">{children}</main>
         <Footer data={footerData} siteSettings={siteSettings} />
