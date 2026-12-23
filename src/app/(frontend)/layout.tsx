@@ -3,8 +3,10 @@ import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google'
 import type { Metadata } from 'next'
 import config from '@/payload.config'
 import { getPayload } from '@/lib/payload'
-import { getActiveTemplate } from './templates/registry'
+// Global styles first: each template's stylesheet (imported through the
+// registry) must come after them so it wins ties, as editorial.css did.
 import './styles.css'
+import { getActiveTemplate } from './templates/registry'
 
 export const dynamic = 'force-dynamic'
 

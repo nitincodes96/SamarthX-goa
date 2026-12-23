@@ -3,10 +3,12 @@ import { DEFAULT_TEMPLATE, isTemplateSlug, type TemplateSlug } from '@/templates
 import type { SiteTemplate } from './types'
 import { getTemplateSettings } from './settings'
 import template01 from './template-01'
+import template02 from './template-02'
 
 /** Frontend bundle of every template in `src/templates/catalog.ts`, by slug. */
 const templates: Record<TemplateSlug, SiteTemplate> = {
   'template-01': template01,
+  'template-02': template02,
 }
 
 /** The template chosen in the "Website Template" global, or the default one. */

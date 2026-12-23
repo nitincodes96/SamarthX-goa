@@ -1,24 +1,12 @@
 import React from 'react'
-import { getPayload } from 'payload'
-import config from '@/payload.config'
 import Icon from './icons'
 import RichText, { hasRichText } from './RichText'
 import Reveal from './Reveal'
 import ContactForm from './ContactForm'
+import { contactHref } from '../shared/forms'
+import { resolveForm } from '../shared/cms'
 
 export const supportsContact = (block: any) => (block.layout || 'modern') === 'modern'
-
-function contactHref(icon: string | null | undefined, value: string): string | null {
-  if (/^[^\s@]+@[^\s@]+$/.test(value.trim())) return `mailto:${value.trim()}`
-  const phone = icon === 'Phone' && value.match(/[\d+][\d\s-]{6,}/)?.[0]
-  return phone ? `tel:${phone.replace(/[^\d+]/g, '')}` : null
-}
-
-async function resolveForm(form: any) {
-  if (!form || typeof form === 'object') return form
-  const payload = await getPayload({ config })
-  return payload.findByID({ collection: 'forms', id: form, depth: 1, disableErrors: true })
-}
 
 export default async function Contact(block: any) {
   const form: any = await resolveForm(block.form)

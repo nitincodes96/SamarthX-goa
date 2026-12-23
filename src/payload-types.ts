@@ -4997,6 +4997,29 @@ export interface Header {
     enabled?: boolean | null;
     label?: string | null;
     url?: string | null;
+    /**
+     * Button look (Template 02).
+     */
+    style?: ('primary' | 'secondary' | 'ghost') | null;
+  };
+  /**
+   * Sizes and positions for the header bar. Used by Template 02; logo sizes above and Navigation Alignment also apply.
+   */
+  appearance?: {
+    style?: ('floating' | 'bar') | null;
+    sticky?: boolean | null;
+    /**
+     * Grows automatically if a logo is taller.
+     */
+    barHeight?: number | null;
+    navFontSize?: number | null;
+    /**
+     * Where the CTA and Login buttons sit.
+     */
+    buttonsPosition?: ('right' | 'afterNav' | 'left') | null;
+    groupLogins?: boolean | null;
+    loginLabel?: string | null;
+    loginStyle?: ('primary' | 'secondary' | 'ghost') | null;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -5093,7 +5116,7 @@ export interface TemplateSetting {
   /**
    * The design used across the website. Locked unless a super admin has allowed template switching.
    */
-  activeTemplate: 'template-01';
+  activeTemplate: 'template-01' | 'template-02';
   template01?: {
     /**
      * Leave empty to use the built-in campus illustration. To replace it, upload an .svg file; other image formats are not accepted.
@@ -5201,6 +5224,19 @@ export interface HeaderSelect<T extends boolean = true> {
         enabled?: T;
         label?: T;
         url?: T;
+        style?: T;
+      };
+  appearance?:
+    | T
+    | {
+        style?: T;
+        sticky?: T;
+        barHeight?: T;
+        navFontSize?: T;
+        buttonsPosition?: T;
+        groupLogins?: T;
+        loginLabel?: T;
+        loginStyle?: T;
       };
   updatedAt?: T;
   createdAt?: T;

@@ -1,4 +1,7 @@
-export const TEMPLATES = [{ label: 'Template 01 — Editorial', value: 'template-01' }] as const
+export const TEMPLATES = [
+  { label: 'Template 01 — Editorial', value: 'template-01' },
+  { label: 'Template 02 — Institutional', value: 'template-02' },
+] as const
 
 export type TemplateSlug = (typeof TEMPLATES)[number]['value']
 

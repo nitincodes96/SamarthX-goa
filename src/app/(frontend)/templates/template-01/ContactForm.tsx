@@ -2,20 +2,9 @@
 
 import React, { useId, useState } from 'react'
 import Icon from './icons'
+import { INPUT_TYPES, submitForm, type FormField } from '../shared/forms'
 
-export interface FormField {
-  id?: string
-  blockType: string
-  name?: string
-  label?: string | null
-  required?: boolean | null
-  width?: number | null
-  defaultValue?: string | number | boolean | null
-  placeholder?: string | null
-  options?: { label: string; value: string }[] | null
-  /** Rich text of a `message` field, rendered on the server. */
-  content?: React.ReactNode
-}
+export type { FormField }
 
 interface ContactFormProps {
   formId: string
@@ -25,8 +14,6 @@ interface ContactFormProps {
   redirectUrl?: string | null
   successMessage?: React.ReactNode
 }
-
-const INPUT_TYPES: Record<string, string> = { email: 'email', number: 'number', date: 'date' }
 
 function Field({ field }: { field: FormField }) {
   const id = useId()
@@ -106,20 +93,10 @@ export default function ContactForm(props: ContactFormProps) {
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const submissionData = [...new FormData(event.currentTarget)].map(([field, value]) => ({
-      field,
-      value: String(value),
-    }))
-
     setStatus('sending')
     setError(null)
     try {
-      const res = await fetch('/api/form-submissions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ form: props.formId, submissionData }),
-      })
-      if (!res.ok) throw new Error(`Form submission failed (${res.status})`)
+      await submitForm(props.formId, event.currentTarget)
       if (props.redirectUrl) {
         window.location.href = props.redirectUrl
         return

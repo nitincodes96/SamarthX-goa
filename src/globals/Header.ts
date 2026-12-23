@@ -13,7 +13,8 @@ async function sanitizeHeaderChildPageRefs(data: any, payload: any) {
     const children = item.children.filter((child: any) => {
       const pageRef = child?.page
       if (!pageRef) return false
-      if (typeof pageRef === 'object' && 'id' in pageRef) return validPageIds.has(String(pageRef.id))
+      if (typeof pageRef === 'object' && 'id' in pageRef)
+        return validPageIds.has(String(pageRef.id))
       return validPageIds.has(String(pageRef))
     })
 
@@ -31,9 +32,7 @@ export const Header: GlobalConfig = {
   label: 'Header',
   lockDocuments: false,
   hooks: {
-    beforeChange: [
-      async ({ data, req }) => sanitizeHeaderChildPageRefs(data, req.payload),
-    ],
+    beforeChange: [async ({ data, req }) => sanitizeHeaderChildPageRefs(data, req.payload)],
   },
   access: {
     read: publicAccess,
@@ -130,7 +129,8 @@ export const Header: GlobalConfig = {
           name: 'title',
           type: 'text',
           admin: {
-            description: 'Text displayed below/beside the center logo (e.g. "Ministry of Education")',
+            description:
+              'Text displayed below/beside the center logo (e.g. "Ministry of Education")',
           },
         },
         {
@@ -301,6 +301,127 @@ export const Header: GlobalConfig = {
           type: 'text',
           admin: {
             condition: (_, siblingData) => siblingData?.enabled,
+          },
+        },
+        {
+          name: 'style',
+          type: 'select',
+          defaultValue: 'secondary',
+          options: [
+            { label: 'Accent (with arrow)', value: 'primary' },
+            { label: 'Solid brand colour', value: 'secondary' },
+            { label: 'Outline', value: 'ghost' },
+          ],
+          admin: {
+            condition: (_, siblingData) => siblingData?.enabled,
+            description: 'Button look (Template 02).',
+          },
+        },
+      ],
+    },
+
+    // ── Appearance (Template 02) ──
+    {
+      type: 'group',
+      name: 'appearance',
+      label: 'Appearance & Layout',
+      admin: {
+        description:
+          'Sizes and positions for the header bar. Used by Template 02; logo sizes above and Navigation Alignment also apply.',
+      },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'style',
+              type: 'select',
+              label: 'Header style',
+              defaultValue: 'floating',
+              options: [
+                { label: 'Floating rounded bar', value: 'floating' },
+                { label: 'Full-width bar', value: 'bar' },
+              ],
+              admin: { width: '50%' },
+            },
+            {
+              name: 'sticky',
+              type: 'checkbox',
+              label: 'Stay visible while scrolling',
+              defaultValue: true,
+              admin: { width: '50%' },
+            },
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'barHeight',
+              type: 'number',
+              label: 'Bar height (px)',
+              defaultValue: 72,
+              min: 48,
+              max: 140,
+              admin: { width: '50%', description: 'Grows automatically if a logo is taller.' },
+            },
+            {
+              name: 'navFontSize',
+              type: 'number',
+              label: 'Menu text size (px)',
+              defaultValue: 15,
+              min: 12,
+              max: 22,
+              admin: { width: '50%' },
+            },
+          ],
+        },
+        {
+          name: 'buttonsPosition',
+          type: 'select',
+          label: 'Buttons position',
+          defaultValue: 'right',
+          options: [
+            { label: 'Right edge of the bar', value: 'right' },
+            { label: 'Right after the menu links', value: 'afterNav' },
+            { label: 'Left, next to the logos', value: 'left' },
+          ],
+          admin: { description: 'Where the CTA and Login buttons sit.' },
+        },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'groupLogins',
+              type: 'checkbox',
+              label: 'Group "… Login" menu items under one button',
+              defaultValue: true,
+              admin: { width: '50%' },
+            },
+            {
+              name: 'loginLabel',
+              type: 'text',
+              label: 'Login button label',
+              defaultValue: 'Login',
+              admin: {
+                width: '50%',
+                condition: (_, siblingData) => siblingData?.groupLogins !== false,
+              },
+            },
+          ],
+        },
+        {
+          name: 'loginStyle',
+          type: 'select',
+          label: 'Login button style',
+          defaultValue: 'primary',
+          options: [
+            { label: 'Accent', value: 'primary' },
+            { label: 'Solid brand colour', value: 'secondary' },
+            { label: 'Outline', value: 'ghost' },
+          ],
+          admin: {
+            condition: (_, siblingData) => siblingData?.groupLogins !== false,
           },
         },
       ],
