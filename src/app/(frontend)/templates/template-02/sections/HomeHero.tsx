@@ -36,8 +36,8 @@ function orbitPoint(i: number, count: number) {
 }
 
 /**
- * The eyebrow, headline, subtitle and buttons centred in the first screen,
- * then the CMS images as large tilted cards just below the fold. A large ring
+ * The eyebrow, headline, subtitle and buttons centred near the top, then the
+ * CMS images as large tilted cards close below them. A large ring
  * circles the stage with the highlights (the bare-label bar that follows the
  * hero) pinned to its arc.
  */

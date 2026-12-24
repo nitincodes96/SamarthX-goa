@@ -1,4 +1,4 @@
-import type { CmsDocument } from '../../shared/cms'
+import type { CmsDocument } from './cms'
 
 /** Pure helpers for the circulars archive; safe on server and client. */
 

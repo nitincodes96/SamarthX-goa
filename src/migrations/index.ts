@@ -35,6 +35,8 @@ import * as migration_20261222_052830_add_template_settings from './20261222_052
 import * as migration_20261222_054121_rename_editorial_to_template_01 from './20261222_054121_rename_editorial_to_template_01';
 import * as migration_20261222_073145_add_template_02 from './20261222_073145_add_template_02';
 import * as migration_20261223_072002_header_appearance from './20261223_072002_header_appearance';
+import * as migration_20261223_103400_add_template_03 from './20261223_103400_add_template_03';
+import * as migration_20261223_105517_remove_nav_alignment from './20261223_105517_remove_nav_alignment';
 
 export const migrations = [
   {
@@ -220,6 +222,16 @@ export const migrations = [
   {
     up: migration_20261223_072002_header_appearance.up,
     down: migration_20261223_072002_header_appearance.down,
-    name: '20261223_072002_header_appearance'
+    name: '20261223_072002_header_appearance',
+  },
+  {
+    up: migration_20261223_103400_add_template_03.up,
+    down: migration_20261223_103400_add_template_03.down,
+    name: '20261223_103400_add_template_03',
+  },
+  {
+    up: migration_20261223_105517_remove_nav_alignment.up,
+    down: migration_20261223_105517_remove_nav_alignment.down,
+    name: '20261223_105517_remove_nav_alignment'
   },
 ];

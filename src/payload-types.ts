@@ -4951,10 +4951,6 @@ export interface Header {
     enabled?: boolean | null;
     placeholder?: string | null;
   };
-  /**
-   * Controls desktop navigation alignment in the header bar.
-   */
-  navAlignment?: ('left' | 'center' | 'right') | null;
   navItems?:
     | {
         label: string;
@@ -5116,7 +5112,7 @@ export interface TemplateSetting {
   /**
    * The design used across the website. Locked unless a super admin has allowed template switching.
    */
-  activeTemplate: 'template-01' | 'template-02';
+  activeTemplate: 'template-01' | 'template-02' | 'template-03';
   template01?: {
     /**
      * Leave empty to use the built-in campus illustration. To replace it, upload an .svg file; other image formats are not accepted.
@@ -5191,7 +5187,6 @@ export interface HeaderSelect<T extends boolean = true> {
         enabled?: T;
         placeholder?: T;
       };
-  navAlignment?: T;
   navItems?:
     | T
     | {

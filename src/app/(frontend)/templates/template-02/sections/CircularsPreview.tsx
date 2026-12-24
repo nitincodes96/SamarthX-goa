@@ -3,7 +3,7 @@ import { getPageDocuments } from '../../shared/cms'
 import { formatDate } from '../../shared/media'
 import Reveal from '../motion/Reveal'
 import { Icon, PillLink, SectionTitle } from '../ui'
-import { fileFormat, latestFirst } from './archive-utils'
+import { fileFormat, latestFirst } from '../../shared/archive-utils'
 
 /** Where the circulars live; the preview links there and reads its documents. */
 export const CIRCULARS_SLUG = 'circulars'

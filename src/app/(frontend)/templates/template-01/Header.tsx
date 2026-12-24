@@ -39,7 +39,6 @@ interface HeaderData {
     height?: number | null
     maxWidth?: number | null
   } | null
-  navAlignment?: 'left' | 'center' | 'right' | null
   navItems?: NavItem[] | null
   ctaButton?: {
     enabled?: boolean | null

@@ -310,7 +310,7 @@ export default function Header({ data }: { data: HeaderData }) {
           {position === 'left' && actions}
         </div>
 
-        <div className={`t2-header__middle t2-header__middle--${data.navAlignment || 'center'}`}>
+        <div className="t2-header__middle t2-header__middle--center">
           <nav className="t2-nav" aria-label="Main">
             {mainItems.map((item, i) => {
               const links = childLinks(item)

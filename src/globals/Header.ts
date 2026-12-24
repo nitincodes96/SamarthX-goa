@@ -190,20 +190,6 @@ export const Header: GlobalConfig = {
 
     // ── Navigation ──
     {
-      name: 'navAlignment',
-      type: 'select',
-      label: 'Navigation Alignment',
-      defaultValue: 'center',
-      options: [
-        { label: 'Left', value: 'left' },
-        { label: 'Center', value: 'center' },
-        { label: 'Right', value: 'right' },
-      ],
-      admin: {
-        description: 'Controls desktop navigation alignment in the header bar.',
-      },
-    },
-    {
       name: 'navItems',
       type: 'array',
       label: 'Navigation Items',

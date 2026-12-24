@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import Dialog from '../../shared/Dialog'
 import Icon from '../../shared/icons'
 import type { CmsDocument } from '../../shared/cms'
-import { fileFormat } from './archive-utils'
+import { fileFormat } from '../../shared/archive-utils'
 
 /**
  * Previews a circular in a modal: PDFs in the browser's viewer, images inline.

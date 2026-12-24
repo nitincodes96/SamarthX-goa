@@ -7,7 +7,7 @@ import type { CmsDocument } from '../../shared/cms'
 import Reveal from '../motion/Reveal'
 import { SectionTitle } from '../ui'
 import DocumentViewer from './DocumentViewer'
-import { featuredOf, fileFormat, formatBytes, latestFirst, monthKey, monthLabel } from './archive-utils'
+import { featuredOf, fileFormat, formatBytes, latestFirst, monthKey, monthLabel } from '../../shared/archive-utils'
 
 /** Rows per page: one page of the list fits on one screen. */
 const PAGE_SIZE = 6

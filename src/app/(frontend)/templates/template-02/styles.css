@@ -75,24 +75,28 @@ html.lenis body {
 /* ── Sections ───────────────────────────────────────────── */
 :where([data-template="template-02"]) .t2-section {
   position: relative;
-  padding-block: clamp(3.5rem, 9vh, 6.5rem);
+  padding-block: clamp(2.75rem, 6vh, 4.5rem);
 }
 
 :where([data-template="template-02"]) .t2-section--tight {
-  padding-block: clamp(2.5rem, 7vh, 4.5rem);
+  padding-block: clamp(2rem, 5vh, 3.25rem);
 }
 
+/* Sections size to their content; only the home hero claims the first screen. */
 :where([data-template="template-02"]) .t2-screen {
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: calc(100svh - var(--t2-header));
+}
+
+:where([data-template="template-02"]) .t2-hero.t2-screen {
+  min-height: min(calc(100svh - var(--t2-header)), 54rem);
 }
 
 :where([data-template="template-02"]) .t2-band {
   position: relative;
-  padding-block: clamp(2.5rem, 7vh, 4.5rem);
+  padding-block: clamp(2rem, 5vh, 3.25rem);
 }
 
 :where([data-template="template-02"]) .t2-ink {
@@ -309,7 +313,7 @@ html.lenis body {
   align-items: center;
   gap: 1.25rem;
   max-width: 44rem;
-  margin: 0 auto clamp(2rem, 6vh, 3.75rem);
+  margin: 0 auto clamp(1.75rem, 4.5vh, 2.75rem);
   text-align: center;
 }
 
@@ -1162,16 +1166,17 @@ html.lenis body {
 :where([data-template="template-02"]) .t2-hero {
   justify-content: flex-start;
   overflow: clip;
-  padding-bottom: clamp(3rem, 9vh, 6rem);
+  padding-bottom: clamp(2.5rem, 6vh, 4.5rem);
   text-align: center;
 }
 
-/* The text fills the first screen, centred; the image cards' tops peek in below it. */
+/* The text sits centred near the top; the image cards follow close below it. */
 :where([data-template="template-02"]) .t2-hero__lead {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: calc(100svh - var(--t2-header) - clamp(3rem, 9vh, 6rem));
+  min-height: clamp(22rem, 58svh, 36rem);
+  padding-bottom: clamp(1.5rem, 4vh, 2.5rem);
 }
 
 /* The rich-text renderer copies the editor's alignment inline (e.g. "start"); the hero is always centred. */
@@ -1842,7 +1847,7 @@ html.lenis body {
 
 /* ── Inner-page banners ─────────────────────────────────── */
 :where([data-template="template-02"]) .t2-banner {
-  padding-block: clamp(2.5rem, 8vh, 5.5rem) clamp(2rem, 5vh, 3.5rem);
+  padding-block: clamp(2rem, 5vh, 3.5rem) clamp(1.5rem, 4vh, 2.5rem);
 }
 
 :where([data-template="template-02"]) .t2-banner--about {
@@ -3105,8 +3110,13 @@ html.lenis body {
     height: min(var(--t2-logo-h, 40px), 38px);
   }
 
-  :where([data-template="template-02"]) .t2-hero {
-    min-height: calc(100svh - var(--t2-header));
+  :where([data-template="template-02"]) .t2-hero.t2-screen {
+    min-height: 0;
+  }
+
+  :where([data-template="template-02"]) .t2-hero__lead {
+    min-height: 0;
+    padding-top: 1.5rem;
   }
 
   :where([data-template="template-02"]) .t2-hcard {

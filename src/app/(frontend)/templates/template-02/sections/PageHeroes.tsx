@@ -7,7 +7,7 @@ import { Drift, ParallaxMedia } from '../motion/Parallax'
 import Reveal from '../motion/Reveal'
 import { renderFlexBlock } from '../flex/FlexBlocks'
 import { RichText } from '../ui'
-import { latestFirst } from './archive-utils'
+import { latestFirst } from '../../shared/archive-utils'
 import type { StageImage } from './HeroCards'
 import type { BlockOf } from '../types'
 
