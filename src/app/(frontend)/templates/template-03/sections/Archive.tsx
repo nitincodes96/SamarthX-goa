@@ -6,6 +6,7 @@ import { formatDate } from '../../shared/media'
 import type { CmsDocument } from '../../shared/cms'
 import { featuredOf, fileFormat, formatBytes, latestFirst, monthKey, monthLabel } from '../../shared/archive-utils'
 import DocumentViewer from './DocumentViewer'
+import { EmptyShapes } from '../Decor'
 
 const PAGE_SIZE = 8
 
@@ -134,7 +135,7 @@ export default function Archive({ documents, heading, description, allowView = t
 
         {!featured ? (
           <div className="t3-empty">
-            <Icon name="FolderOpen" size={36} />
+            <EmptyShapes />
             <h3 className="t3-h t3-h--card">No documents published yet</h3>
             <p>New documents will appear here as soon as they are published.</p>
           </div>
@@ -219,6 +220,7 @@ export default function Archive({ documents, heading, description, allowView = t
 
                 {results.length === 0 ? (
                   <div className="t3-empty">
+                    <EmptyShapes />
                     <h3 className="t3-h t3-h--card">Nothing matches</h3>
                     <p>Try a different word, or clear the filters.</p>
                   </div>

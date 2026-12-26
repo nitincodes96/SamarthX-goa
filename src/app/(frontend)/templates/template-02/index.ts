@@ -13,7 +13,7 @@ const DESIGNED_PAGES = ['about-us', 'circulars']
  */
 const template02: SiteTemplate = {
   slug: 'template-02',
-  label: 'Template 02 — Institutional',
+  label: 'Institutional',
   Header,
   Footer,
   Page: Template02Page,

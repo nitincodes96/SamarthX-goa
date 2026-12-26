@@ -1,5 +1,6 @@
 import React from 'react'
 import CountUp from '../motion/CountUp'
+import { Trend } from '../Decor'
 import { HighlightStrip, highlightLabel } from './HomeHero'
 import { Icon, SectionHead } from '../ui'
 import type { BlockOf } from '../types'
@@ -39,7 +40,7 @@ export function StatsBand(block: StatsBar) {
   )
 }
 
-/** Figures as a ruled row: a navy bar on top of each, the number at display size, label and note below. */
+/** Figures as a ruled row: a navy bar on top of each, the number at display size, label and note below, a drawn trend line under the row. */
 export function Figures(block: Statistics) {
   const stats = (block.stats || []).filter((s) => s.label || s.numericValue != null)
   if (!stats.length) return null
@@ -63,6 +64,7 @@ export function Figures(block: Statistics) {
             </li>
           ))}
         </ol>
+        <Trend />
       </div>
     </section>
   )

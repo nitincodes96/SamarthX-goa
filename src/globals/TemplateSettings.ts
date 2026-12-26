@@ -1,24 +1,82 @@
-import type { FieldAccess, GlobalConfig, UploadFieldSingleValidation } from 'payload'
-import { adminFieldAccess, isAdmin, isSchoolAdmin, publicAccess, schoolAdminAccess } from '../access/roles'
-import { DEFAULT_TEMPLATE, TEMPLATES } from '../templates/catalog'
+import type { FieldAccess, GlobalBeforeChangeHook, GlobalConfig, UploadFieldSingleValidation } from 'payload'
+import { ValidationError } from 'payload'
+import { adminFieldAccess, hiddenUnlessSchoolAdmin, isAdmin, isSchoolAdmin, publicAccess, schoolAdminAccess } from '../access/roles'
+import {
+  allowedTemplatesOf,
+  DEFAULT_TEMPLATE,
+  effectiveTemplateOf,
+  isTemplateSlug,
+  TEMPLATES,
+  type TemplatePolicy,
+} from '../templates/catalog'
 
 export const TEMPLATE_SETTINGS_SLUG = 'template-settings'
 
 const SVG_MIME = 'image/svg+xml'
 
+const OPTIONS = TEMPLATES.map(({ label, value }) => ({ label, value }))
+
+const labelOf = (slug: string) => TEMPLATES.find((t) => t.value === slug)?.label || slug
+
 /**
- * Super admins can always pick the template. School admins can only while a
- * super admin has turned "Allow template switching" on for this site.
+ * Super admins can always pick the active template. Department admins only
+ * while switching is on (the list itself is limited by `filterOptions` and
+ * checked again in `enforcePolicy`).
  */
-const canChooseTemplate: FieldAccess = async ({ req, doc }) => {
+const canChooseTemplate: FieldAccess = async ({ req }) => {
   const { user } = req
   if (isAdmin(user)) return true
   if (!isSchoolAdmin(user)) return false
 
-  // `doc` is missing when the admin panel computes permissions, so read the stored flag.
-  const settings =
-    doc ?? (await req.payload.findGlobal({ slug: TEMPLATE_SETTINGS_SLUG as any, depth: 0, req }))
+  // Always the saved flag: form data sent while editing may not carry it.
+  const settings = await req.payload.findGlobal({ slug: TEMPLATE_SETTINGS_SLUG as any, depth: 0, req })
   return Boolean((settings as any)?.allowTemplateSwitching)
+}
+
+const policyError = (path: string, message: string) => new ValidationError({ errors: [{ message, path }] })
+
+/**
+ * Server-side rules for every update (admin panel, REST, GraphQL):
+ * - only super admins change the mode and the allowed list;
+ * - nothing moves the active template on its own: turning switching off keeps it;
+ * - while switching is on, the active template must be one of the allowed ones;
+ * - department admins may change it only while switching is on.
+ */
+const enforcePolicy: GlobalBeforeChangeHook = ({ data, originalDoc, req: { user } }) => {
+  const stored = (originalDoc || {}) as TemplatePolicy
+  const superAdmin = isAdmin(user)
+
+  if (!superAdmin) {
+    data.allowTemplateSwitching = stored.allowTemplateSwitching ?? false
+    data.allowedTemplates = stored.allowedTemplates ?? []
+  }
+
+  const switching = Boolean(data.allowTemplateSwitching)
+  const listed = (data.allowedTemplates || []).filter(isTemplateSlug)
+  const requested = isTemplateSlug(data.activeTemplate) ? data.activeTemplate : effectiveTemplateOf(stored)
+
+  if (!superAdmin && !switching) {
+    data.activeTemplate = effectiveTemplateOf(stored)
+    return data
+  }
+
+  if (switching) {
+    if (superAdmin && !listed.length) {
+      throw policyError('allowedTemplates', 'Choose at least one template the department may use.')
+    }
+    if (!listed.includes(requested)) {
+      throw policyError(
+        'activeTemplate',
+        superAdmin
+          ? `${labelOf(requested)} is active but not ticked. Tick it, or choose an allowed active template.`
+          : `${labelOf(requested)} is not available for this department.`,
+      )
+    }
+  }
+
+  data.allowedTemplates = listed
+  data.activeTemplate = requested
+  return data
 }
 
 /** Only SVG files may replace the template 01 hero illustration. */
@@ -46,24 +104,14 @@ export const TemplateSettings: GlobalConfig = {
   admin: {
     description:
       'Choose how the website looks. Every template shows the same content with a different layout and design.',
-    hidden: ({ user }) => !isSchoolAdmin(user),
+    hidden: hiddenUnlessSchoolAdmin,
   },
   access: {
     read: publicAccess,
     update: schoolAdminAccess,
   },
   hooks: {
-    beforeChange: [
-      // Server-side guard for the same rule as `canChooseTemplate`, checked
-      // against the stored flag so it cannot be bypassed in the same request.
-      ({ data, originalDoc, req: { user } }) => {
-        if (!user || isAdmin(user)) return data
-        if (!originalDoc?.allowTemplateSwitching) {
-          data.activeTemplate = originalDoc?.activeTemplate || DEFAULT_TEMPLATE
-        }
-        return data
-      },
-    ],
+    beforeChange: [enforcePolicy],
   },
   fields: [
     {
@@ -75,8 +123,38 @@ export const TemplateSettings: GlobalConfig = {
         update: adminFieldAccess,
       },
       admin: {
+        components: {
+          Field: '@/components/admin/SuperAdminOnlyCheckbox#default',
+        },
         description:
-          'Super admin only. When on, school admins of this department can change the active template.',
+          'Super Admin only. Off: the active template is locked for the Admin. On: the Admin can switch between the allowed templates.',
+      },
+    },
+    {
+      name: 'allowedTemplates',
+      type: 'select',
+      label: 'Allowed templates',
+      hasMany: true,
+      options: OPTIONS,
+      access: {
+        update: adminFieldAccess,
+      },
+      admin: {
+        condition: (data) => Boolean(data?.allowTemplateSwitching),
+        components: {
+          Field: '@/components/admin/TemplateCheckboxesField#default',
+        },
+        description:
+          'Super Admin only. The templates this department’s Admin may switch between. The active template must stay ticked.',
+      },
+    },
+    {
+      name: 'templateLiveSync',
+      type: 'ui',
+      admin: {
+        components: {
+          Field: '@/components/admin/TemplateLiveSync#default',
+        },
       },
     },
     {
@@ -85,21 +163,27 @@ export const TemplateSettings: GlobalConfig = {
       label: 'Active template',
       required: true,
       defaultValue: DEFAULT_TEMPLATE,
-      options: TEMPLATES.map(({ label, value }) => ({ label, value })),
+      options: OPTIONS,
       access: {
         update: canChooseTemplate,
       },
+      filterOptions: ({ options, data, req: { user } }) => {
+        const policy = data as TemplatePolicy
+        const shown: string[] =
+          isAdmin(user) || policy?.allowTemplateSwitching ? allowedTemplatesOf(policy) : [effectiveTemplateOf(policy)]
+        return options.filter((o) => shown.includes(typeof o === 'string' ? o : o.value))
+      },
       admin: {
         description:
-          'The design used across the website. Locked unless a super admin has allowed template switching.',
+          'The design the website uses now. While switching is on, only the allowed templates are listed; while it is off, only the Super Admin can change it.',
       },
     },
     {
       type: 'group',
       name: 'template01',
-      label: 'Template 01 — Editorial',
+      label: 'Editorial',
       admin: {
-        condition: (data) => (data?.activeTemplate || DEFAULT_TEMPLATE) === 'template-01',
+        condition: (data) => effectiveTemplateOf(data as TemplatePolicy) === 'template-01',
       },
       fields: [
         {

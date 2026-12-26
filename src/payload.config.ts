@@ -24,6 +24,7 @@ import { SiteSettings } from './globals/SiteSettings'
 import { Header } from './globals/Header'
 import { Footer } from './globals/Footer'
 import { TemplateSettings } from './globals/TemplateSettings'
+import { editorAccess, schoolAdminAccess } from './access/roles'
 
 // The form builder only offers a placeholder on select fields. Add one, as a
 // full-width row above "Required", to the other fields that can show it.
@@ -74,7 +75,8 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
     components: {
-      afterDashboard: ['@/components/admin/ApplicationsDashboardCard#default'],
+      beforeDashboard: ['@/components/admin/RoleDashboardIntro#default'],
+      afterDashboard: ['@/components/admin/ApplicationsDashboardGate#default'],
     },
   },
   collections: [Users, Media, Pages, News, Blogs, TeamPage, Resumes, JobApplications],
@@ -210,11 +212,20 @@ export default buildConfig({
             return field
           })
         },
+        access: {
+          create: editorAccess,
+          update: editorAccess,
+          delete: schoolAdminAccess,
+        },
         admin: {
           hidden: true,
         },
       },
       formSubmissionOverrides: {
+        access: {
+          read: schoolAdminAccess,
+          delete: schoolAdminAccess,
+        },
         admin: {
           hidden: true,
         },

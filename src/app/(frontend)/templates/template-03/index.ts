@@ -8,7 +8,7 @@ const DESIGNED_PAGES = ['about-us', 'circulars']
 
 const template03: SiteTemplate = {
   slug: 'template-03',
-  label: 'Template 03 — Modern',
+  label: 'Modern',
   Header,
   Footer,
   Page: Template03Page,

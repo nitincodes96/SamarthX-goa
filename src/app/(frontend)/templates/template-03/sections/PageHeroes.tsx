@@ -5,6 +5,7 @@ import { latestFirst } from '../../shared/archive-utils'
 import { formatDate } from '../../shared/media'
 import { renderFlexBlock } from '../flex/FlexBlocks'
 import Gallery, { type GalleryImage } from './Gallery'
+import { ShapeRow } from '../Decor'
 import { Icon, RichText } from '../ui'
 import type { BlockOf } from '../types'
 
@@ -18,7 +19,7 @@ function Crumbs({ title }: { title: string }) {
   )
 }
 
-/** Inner-page banner: breadcrumb and display title, optional facts on the right, closed by a hairline. */
+/** Inner-page banner: breadcrumb and display title, optional facts on the right, closed by a hairline with shapes standing on it. */
 export function PageHero({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
     <header className="t3-banner">
@@ -32,6 +33,9 @@ export function PageHero({ title, children }: { title: string; children?: React.
             {children}
           </div>
         )}
+      </div>
+      <div className="t3-wrap">
+        <ShapeRow />
       </div>
     </header>
   )
@@ -85,6 +89,7 @@ export function AboutHero({ row, title, image }: { row: BlockOf<'flexibleRow'>; 
             )}
           </div>
         )}
+        <ShapeRow />
       </div>
     </header>
   )

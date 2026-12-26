@@ -2,11 +2,12 @@ import React from 'react'
 import { getPageDocuments, getPublishedPage } from '../../shared/cms'
 import { fileFormat, latestFirst } from '../../shared/archive-utils'
 import { formatDate } from '../../shared/media'
+import { SheetStack } from '../Decor'
 import { Btn, Icon, Label, SectionHead } from '../ui'
 
 const SLUG = 'circulars'
 
-/** Home page: the three newest documents of the Circulars page as rows on a surface card, titled by that page. */
+/** Home page: the three newest documents of the Circulars page as rows on a surface card beside a drawn sheet stack, titled by that page. */
 export default async function CircularsPreview() {
   const [page, all] = await Promise.all([getPublishedPage(SLUG), getPageDocuments(SLUG)])
   const documents = latestFirst(all).slice(0, 3)
@@ -16,7 +17,9 @@ export default async function CircularsPreview() {
   return (
     <section className="t3-section t3-section--flush">
       <div className="t3-wrap">
-        <div className="t3-board">
+        <div className="t3-board t3-board--drawn">
+          <SheetStack />
+          <div className="t3-board__main">
           <SectionHead heading={page.title} action={<Btn href={href}>View all</Btn>} />
           <ul data-t3-reveal="stagger" className="t3-board__list">
             {documents.map((doc) => (
@@ -43,6 +46,7 @@ export default async function CircularsPreview() {
               </li>
             ))}
           </ul>
+          </div>
         </div>
       </div>
     </section>

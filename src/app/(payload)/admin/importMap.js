@@ -28,7 +28,11 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
-import { default as default_9d0b2ed06c58695dcb79c80b6d7d8ecb } from '@/components/admin/ApplicationsDashboardCard'
+import { default as default_e5aaab11727fa983a8c9e539a9e27916 } from '@/components/admin/SuperAdminOnlyCheckbox'
+import { default as default_5c3dd4a00551c0e17708c1a48fd710ca } from '@/components/admin/TemplateCheckboxesField'
+import { default as default_a1c2365250a77bceb6dbbf0cc9c668e5 } from '@/components/admin/TemplateLiveSync'
+import { default as default_9a38f273aad0e84956a31d78bba91cba } from '@/components/admin/ApplicationsDashboardGate'
+import { default as default_d61072e576da7ea172e2e96ee0a106c5 } from '@/components/admin/RoleDashboardIntro'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 export const importMap = {
@@ -62,6 +66,10 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
-  "@/components/admin/ApplicationsDashboardCard#default": default_9d0b2ed06c58695dcb79c80b6d7d8ecb,
+  "@/components/admin/SuperAdminOnlyCheckbox#default": default_e5aaab11727fa983a8c9e539a9e27916,
+  "@/components/admin/TemplateCheckboxesField#default": default_5c3dd4a00551c0e17708c1a48fd710ca,
+  "@/components/admin/TemplateLiveSync#default": default_a1c2365250a77bceb6dbbf0cc9c668e5,
+  "@/components/admin/ApplicationsDashboardGate#default": default_9a38f273aad0e84956a31d78bba91cba,
+  "@/components/admin/RoleDashboardIntro#default": default_d61072e576da7ea172e2e96ee0a106c5,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

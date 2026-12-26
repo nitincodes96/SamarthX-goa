@@ -148,6 +148,9 @@ export interface User {
   id: number;
   firstName?: string | null;
   lastName?: string | null;
+  /**
+   * Super Admin: whole platform. Admin: this department’s content, users and allowed templates. Content Editor: website content only.
+   */
   roles: ('super_admin' | 'school_admin' | 'content_editor' | 'viewer')[];
   updatedAt: string;
   createdAt: string;
@@ -4842,6 +4845,8 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * Site name, favicon and theme colours are Super Admin only; Admins can update the social links.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
  */
@@ -5106,13 +5111,17 @@ export interface Footer {
 export interface TemplateSetting {
   id: number;
   /**
-   * Super admin only. When on, school admins of this department can change the active template.
+   * Super Admin only. Off: the active template is locked for the Admin. On: the Admin can switch between the allowed templates.
    */
   allowTemplateSwitching?: boolean | null;
   /**
-   * The design used across the website. Locked unless a super admin has allowed template switching.
+   * Super Admin only. The templates this department’s Admin may switch between. The active template must stay ticked.
    */
-  activeTemplate: 'template-01' | 'template-02' | 'template-03';
+  allowedTemplates?: ('template-01' | 'template-02' | 'template-03' | 'template-04')[] | null;
+  /**
+   * The design the website uses now. While switching is on, only the allowed templates are listed; while it is off, only the Super Admin can change it.
+   */
+  activeTemplate: 'template-01' | 'template-02' | 'template-03' | 'template-04';
   template01?: {
     /**
      * Leave empty to use the built-in campus illustration. To replace it, upload an .svg file; other image formats are not accepted.
@@ -5295,6 +5304,7 @@ export interface FooterSelect<T extends boolean = true> {
  */
 export interface TemplateSettingsSelect<T extends boolean = true> {
   allowTemplateSwitching?: T;
+  allowedTemplates?: T;
   activeTemplate?: T;
   template01?:
     | T

@@ -1,13 +1,16 @@
 import type { GlobalConfig } from 'payload'
-import { publicAccess, adminAccess } from '../access/roles'
+import { hiddenUnlessSchoolAdmin, publicAccess, schoolAdminAccess } from '../access/roles'
 
 export const Footer: GlobalConfig = {
   slug: 'footer',
   label: 'Footer',
   lockDocuments: false,
+  admin: {
+    hidden: hiddenUnlessSchoolAdmin,
+  },
   access: {
     read: publicAccess,
-    update: adminAccess,
+    update: schoolAdminAccess,
   },
   fields: [
     {

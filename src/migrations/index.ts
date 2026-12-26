@@ -37,6 +37,9 @@ import * as migration_20261222_073145_add_template_02 from './20261222_073145_ad
 import * as migration_20261223_072002_header_appearance from './20261223_072002_header_appearance';
 import * as migration_20261223_103400_add_template_03 from './20261223_103400_add_template_03';
 import * as migration_20261223_105517_remove_nav_alignment from './20261223_105517_remove_nav_alignment';
+import * as migration_20261224_090000_add_template_04 from './20261224_090000_add_template_04';
+import * as migration_20261226_100000_template_permissions from './20261226_100000_template_permissions';
+import * as migration_20261226_140000_remove_default_template from './20261226_140000_remove_default_template';
 
 export const migrations = [
   {
@@ -232,6 +235,21 @@ export const migrations = [
   {
     up: migration_20261223_105517_remove_nav_alignment.up,
     down: migration_20261223_105517_remove_nav_alignment.down,
-    name: '20261223_105517_remove_nav_alignment'
+    name: '20261223_105517_remove_nav_alignment',
+  },
+  {
+    up: migration_20261224_090000_add_template_04.up,
+    down: migration_20261224_090000_add_template_04.down,
+    name: '20261224_090000_add_template_04',
+  },
+  {
+    up: migration_20261226_100000_template_permissions.up,
+    down: migration_20261226_100000_template_permissions.down,
+    name: '20261226_100000_template_permissions',
+  },
+  {
+    up: migration_20261226_140000_remove_default_template.up,
+    down: migration_20261226_140000_remove_default_template.down,
+    name: '20261226_140000_remove_default_template',
   },
 ];

@@ -7,7 +7,7 @@ import './styles.css'
 /** Template 01 — Editorial: airy layout, line-art decoration and a drawn campus hero. */
 const template01: SiteTemplate = {
   slug: 'template-01',
-  label: 'Template 01 — Editorial',
+  label: 'Editorial',
   Header,
   Footer,
   Page: EditorialRenderer,

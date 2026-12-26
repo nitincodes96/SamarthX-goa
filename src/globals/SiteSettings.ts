@@ -1,29 +1,36 @@
 import type { GlobalConfig } from 'payload'
-import { publicAccess, adminAccess } from '../access/roles'
+import { adminFieldAccess, hiddenUnlessSchoolAdmin, publicAccess, schoolAdminAccess } from '../access/roles'
 
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   label: 'Site Settings',
   lockDocuments: false,
+  admin: {
+    hidden: hiddenUnlessSchoolAdmin,
+    description: 'Site name, favicon and theme colours are Super Admin only; Admins can update the social links.',
+  },
   access: {
     read: publicAccess,
-    update: adminAccess,
+    update: schoolAdminAccess,
   },
   fields: [
     {
       name: 'siteName',
       type: 'text',
       required: true,
+      access: { update: adminFieldAccess },
     },
     {
       name: 'favicon',
       type: 'upload',
       relationTo: 'media',
+      access: { update: adminFieldAccess },
     },
     {
       type: 'group',
       name: 'themeColors',
       label: 'Theme Colors',
+      access: { update: adminFieldAccess },
       fields: [
         {
           name: 'primaryColor',

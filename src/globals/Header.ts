@@ -1,5 +1,5 @@
 import type { GlobalConfig } from 'payload'
-import { publicAccess, adminAccess } from '../access/roles'
+import { hiddenUnlessSchoolAdmin, publicAccess, schoolAdminAccess } from '../access/roles'
 
 async function sanitizeHeaderChildPageRefs(data: any, payload: any) {
   if (!data || !Array.isArray(data.navItems)) return data
@@ -31,12 +31,15 @@ export const Header: GlobalConfig = {
   slug: 'header',
   label: 'Header',
   lockDocuments: false,
+  admin: {
+    hidden: hiddenUnlessSchoolAdmin,
+  },
   hooks: {
     beforeChange: [async ({ data, req }) => sanitizeHeaderChildPageRefs(data, req.payload)],
   },
   access: {
     read: publicAccess,
-    update: adminAccess,
+    update: schoolAdminAccess,
   },
   fields: [
     // ── Top Bar (optional) ──

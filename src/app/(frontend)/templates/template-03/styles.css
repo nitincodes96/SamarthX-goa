@@ -974,6 +974,7 @@ body:where([data-template="template-03"]) {
 /* The images as a fanned hand of cards on a brand panel; the deck rises and spreads as `--p` goes 0 → 1. */
 :where([data-template="template-03"]) .t3-stage {
   --p: 1;
+  position: relative;
   padding: clamp(20px, 3vw, 40px) clamp(12px, 2.5vw, 36px) clamp(16px, 2.5vw, 32px);
   overflow: hidden;
   border-radius: 40px;
@@ -1984,7 +1985,7 @@ body:where([data-template="template-03"]) {
 
 /* ── Inner-page banner ──────────────────────────────────── */
 :where([data-template="template-03"]) .t3-banner {
-  padding-block: clamp(var(--t3-band), 5vw, calc(var(--t3-band) * 2)) var(--t3-band);
+  padding-top: clamp(var(--t3-band), 5vw, calc(var(--t3-band) * 2));
   border-bottom: 1px solid var(--t3-line);
 }
 
@@ -2444,6 +2445,318 @@ body:where([data-template="template-03"]) {
   gap: 8px 24px;
 }
 
+/* ── Illustrations ──────────────────────────────────────── */
+.t3-motion :where([data-template="template-03"]) .t3-ill [data-draw] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.6s var(--t3-ease) 0.2s;
+}
+
+.t3-motion :where([data-template="template-03"]) .t3-ill.is-in [data-draw] {
+  stroke-dashoffset: 0;
+}
+
+:where([data-template="template-03"]) .t3-ill svg {
+  display: block;
+}
+
+/* Hero panel corners */
+:where([data-template="template-03"]) .t3-stage__fan {
+  z-index: 1;
+}
+
+:where([data-template="template-03"]) .t3-shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+:where([data-template="template-03"]) .t3-shapes > svg {
+  position: absolute;
+}
+
+:where([data-template="template-03"]) .t3-shapes__arcs {
+  top: 0;
+  left: 0;
+  width: clamp(88px, 12vw, 168px);
+  fill: none;
+  stroke: color-mix(in srgb, var(--t3-on-navy) 34%, transparent);
+  stroke-width: 1.5;
+}
+
+:where([data-template="template-03"]) .t3-shapes__quarter {
+  fill: var(--t3-accent);
+  stroke: none;
+}
+
+:where([data-template="template-03"]) .t3-shapes__orbit {
+  stroke-dasharray: 3 9;
+  animation: t3-march 6s linear infinite;
+}
+
+@keyframes t3-march {
+  to { stroke-dashoffset: -120; }
+}
+
+:where([data-template="template-03"]) .t3-shapes__dots {
+  top: clamp(18px, 2.6vw, 36px);
+  right: clamp(18px, 2.6vw, 36px);
+  width: clamp(84px, 10vw, 132px);
+  fill: var(--t3-peri);
+}
+
+:where([data-template="template-03"]) .t3-shapes__dots circle {
+  animation: t3-blink 2.4s ease-in-out infinite;
+}
+
+@keyframes t3-blink {
+  0%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+
+:where([data-template="template-03"]) .t3-shapes__plus {
+  width: clamp(16px, 1.8vw, 24px);
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 3;
+  animation: t3-turn 14s linear infinite;
+}
+
+:where([data-template="template-03"]) .t3-shapes__plus--a {
+  bottom: 16%;
+  left: clamp(18px, 4vw, 56px);
+  stroke: var(--t3-accent);
+}
+
+:where([data-template="template-03"]) .t3-shapes__plus--b {
+  top: 42%;
+  right: clamp(24px, 5vw, 72px);
+  stroke: var(--t3-peri);
+  animation-direction: reverse;
+}
+
+@keyframes t3-turn {
+  to { rotate: 360deg; }
+}
+
+:where([data-template="template-03"]) .t3-shapes__stripes {
+  top: 30%;
+  left: clamp(40px, 9vw, 130px);
+  width: clamp(28px, 3.4vw, 48px);
+  fill: none;
+  stroke: var(--t3-on-navy-line);
+  stroke-width: 2;
+  animation: t3-turn 30s linear infinite;
+}
+
+:where([data-template="template-03"]) .t3-shapes__stripes path {
+  stroke: var(--t3-info);
+  stroke-width: 3;
+}
+
+/* Banner: shapes standing on the closing hairline */
+:where([data-template="template-03"]) .t3-row-shapes {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: clamp(20px, 2.6vw, 36px);
+}
+
+:where([data-template="template-03"]) .t3-row-shapes svg {
+  width: clamp(200px, 24vw, 340px);
+  height: auto;
+  overflow: visible;
+}
+
+:where([data-template="template-03"]) .t3-row-shapes svg > * {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+:where([data-template="template-03"]) .t3-row-shapes__a { fill: var(--t3-accent); }
+:where([data-template="template-03"]) .t3-row-shapes__b { fill: var(--t3-info); }
+:where([data-template="template-03"]) .t3-row-shapes__c { fill: var(--t3-navy); }
+:where([data-template="template-03"]) .t3-row-shapes__e { fill: var(--t3-peri); animation: t3-bob 3.2s ease-in-out infinite; }
+
+:where([data-template="template-03"]) .t3-row-shapes__d,
+:where([data-template="template-03"]) .t3-row-shapes__f {
+  fill: none;
+  stroke: var(--t3-navy);
+  stroke-width: 2;
+}
+
+@keyframes t3-bob {
+  50% { translate: 0 -8px; }
+}
+
+.t3-motion :where([data-template="template-03"]) .t3-row-shapes svg > * {
+  scale: 1 0;
+  transition: scale 0.6s var(--t3-ease);
+}
+
+.t3-motion :where([data-template="template-03"]) .t3-row-shapes.is-in svg > * {
+  scale: 1 1;
+}
+
+.t3-motion :where([data-template="template-03"]) .t3-row-shapes svg > :nth-child(2) { transition-delay: 0.08s; }
+.t3-motion :where([data-template="template-03"]) .t3-row-shapes svg > :nth-child(3) { transition-delay: 0.16s; }
+.t3-motion :where([data-template="template-03"]) .t3-row-shapes svg > :nth-child(4) { transition-delay: 0.24s; }
+.t3-motion :where([data-template="template-03"]) .t3-row-shapes svg > :nth-child(5) { transition-delay: 0.32s; }
+.t3-motion :where([data-template="template-03"]) .t3-row-shapes svg > :nth-child(6) { transition-delay: 0.4s; }
+
+/* Figures: a climbing hairline */
+:where([data-template="template-03"]) .t3-trend {
+  position: relative;
+  height: clamp(44px, 5vw, 80px);
+  margin-top: clamp(24px, 3vw, 40px);
+}
+
+:where([data-template="template-03"]) .t3-trend svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+:where([data-template="template-03"]) .t3-trend__base {
+  stroke: var(--t3-line);
+  stroke-width: 1;
+}
+
+:where([data-template="template-03"]) .t3-trend__line {
+  fill: none;
+  stroke: var(--t3-info);
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+:where([data-template="template-03"]) .t3-trend__node {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--t3-info);
+  border-radius: 3px;
+  background: var(--t3-canvas);
+  translate: -50% -50%;
+}
+
+:where([data-template="template-03"]) .t3-trend__node:last-of-type {
+  border-color: var(--t3-accent);
+  background: var(--t3-accent);
+}
+
+.t3-motion :where([data-template="template-03"]) .t3-trend__node {
+  scale: 0;
+}
+
+.t3-motion :where([data-template="template-03"]) .t3-trend.is-in .t3-trend__node {
+  animation: t3-pop 0.45s var(--t3-ease) forwards;
+}
+
+@keyframes t3-pop {
+  to { scale: 1; }
+}
+
+/* Circulars preview: shuffling sheets beside the rows */
+:where([data-template="template-03"]) .t3-board--drawn {
+  display: grid;
+  grid-template-columns: clamp(140px, 14vw, 200px) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px clamp(24px, 3.5vw, 48px);
+}
+
+:where([data-template="template-03"]) .t3-board__main {
+  min-width: 0;
+}
+
+:where([data-template="template-03"]) .t3-sheets svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+:where([data-template="template-03"]) .t3-sheets__back {
+  fill: var(--t3-surface-2);
+}
+
+:where([data-template="template-03"]) .t3-sheets__mid {
+  fill: var(--t3-peri);
+}
+
+:where([data-template="template-03"]) .t3-sheets__top > rect:first-child {
+  fill: var(--t3-canvas);
+  stroke: var(--t3-line-strong);
+  stroke-width: 1.5;
+}
+
+:where([data-template="template-03"]) .t3-sheets__bar {
+  fill: var(--t3-line-strong);
+}
+
+:where([data-template="template-03"]) .t3-sheets__top > .t3-sheets__bar:nth-child(2) {
+  fill: var(--t3-navy);
+}
+
+:where([data-template="template-03"]) .t3-sheets__top {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: t3-shuffle 5s var(--t3-ease) infinite;
+}
+
+@keyframes t3-shuffle {
+  0%, 55%, 100% { translate: 0 0; rotate: 0deg; }
+  70% { translate: -10px -14px; rotate: -4deg; }
+}
+
+:where([data-template="template-03"]) .t3-sheets__tick circle {
+  fill: var(--t3-info);
+}
+
+:where([data-template="template-03"]) .t3-sheets__tick path {
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3.5;
+}
+
+:where([data-template="template-03"]) .t3-sheets__tick {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: t3-throb 5s var(--t3-ease) infinite;
+}
+
+@keyframes t3-throb {
+  0%, 72%, 100% { scale: 1; }
+  80% { scale: 1.18; }
+}
+
+/* Empty lists */
+:where([data-template="template-03"]) .t3-empty-shapes {
+  width: 120px;
+  height: auto;
+}
+
+:where([data-template="template-03"]) .t3-empty-shapes__sq {
+  fill: var(--t3-accent);
+  animation: t3-bob 3s ease-in-out infinite;
+}
+
+:where([data-template="template-03"]) .t3-empty-shapes__sq--b {
+  fill: var(--t3-info);
+  animation-delay: -1.5s;
+}
+
+:where([data-template="template-03"]) .t3-empty-shapes__ring {
+  fill: var(--t3-peri);
+  stroke: var(--t3-navy);
+  stroke-width: 4;
+}
+
+:where([data-template="template-03"]) .t3-empty-shapes__handle {
+  stroke: var(--t3-navy);
+  stroke-linecap: round;
+  stroke-width: 6;
+}
+
 /* ── Responsive ─────────────────────────────────────────── */
 @media (max-width: 1279px) {
   :where([data-template="template-03"]) .t3-nav__link {
@@ -2535,6 +2848,14 @@ body:where([data-template="template-03"]) {
 }
 
 @media (max-width: 719px) {
+  :where([data-template="template-03"]) :is(.t3-shapes__dots, .t3-shapes__stripes, .t3-shapes__plus--b, .t3-sheets) {
+    display: none;
+  }
+
+  :where([data-template="template-03"]) .t3-board--drawn {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   :where([data-template="template-03"]) .t3-header__bar:has(.t3-brand__crest) {
     grid-template-rows: 56px 40px;
     row-gap: 0;
@@ -2667,6 +2988,10 @@ body:where([data-template="template-03"]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  :where([data-template="template-03"]) :is(.t3-ill, .t3-ill *) {
+    animation: none !important;
+  }
+
   :where([data-template="template-03"]) *,
   :where([data-template="template-03"]) *::before,
   :where([data-template="template-03"]) *::after {

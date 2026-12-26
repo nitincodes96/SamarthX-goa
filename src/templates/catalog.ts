@@ -1,7 +1,8 @@
 export const TEMPLATES = [
-  { label: 'Template 01 — Editorial', value: 'template-01' },
-  { label: 'Template 02 — Institutional', value: 'template-02' },
-  { label: 'Template 03 — Modern', value: 'template-03' },
+  { label: 'Template: Editorial', value: 'template-01' },
+  { label: 'Template: Institutional', value: 'template-02' },
+  { label: 'Template: Modern', value: 'template-03' },
+  { label: 'Template: Hearth', value: 'template-04' },
 ] as const
 
 export type TemplateSlug = (typeof TEMPLATES)[number]['value']
@@ -10,4 +11,21 @@ export const DEFAULT_TEMPLATE: TemplateSlug = 'template-01'
 
 export function isTemplateSlug(value: unknown): value is TemplateSlug {
   return TEMPLATES.some((template) => template.value === value)
+}
+
+export interface TemplatePolicy {
+  allowTemplateSwitching?: boolean | null
+  allowedTemplates?: readonly (string | null | undefined)[] | null
+  activeTemplate?: string | null
+}
+
+/** The template the site shows: the active one, or the catalogue default when unset. */
+export function effectiveTemplateOf(policy: TemplatePolicy | null | undefined): TemplateSlug {
+  return isTemplateSlug(policy?.activeTemplate) ? policy.activeTemplate : DEFAULT_TEMPLATE
+}
+
+/** The super admin's list while switching is on; every template while it is off. */
+export function allowedTemplatesOf(policy: TemplatePolicy | null | undefined): TemplateSlug[] {
+  if (!policy?.allowTemplateSwitching) return TEMPLATES.map((t) => t.value)
+  return [...new Set((policy.allowedTemplates || []).filter(isTemplateSlug))]
 }
