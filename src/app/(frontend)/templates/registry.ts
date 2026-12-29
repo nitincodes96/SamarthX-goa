@@ -7,6 +7,7 @@ import template02 from './template-02'
 import template03 from './template-03'
 import template04 from './template-04'
 import template05 from './template-05'
+import template06 from './template-06'
 
 /** Frontend bundle of every template in `src/templates/catalog.ts`, by slug. */
 const templates: Record<TemplateSlug, SiteTemplate> = {
@@ -15,6 +16,7 @@ const templates: Record<TemplateSlug, SiteTemplate> = {
   'template-03': template03,
   'template-04': template04,
   'template-05': template05,
+  'template-06': template06,
 }
 
 /** The template chosen in the "Website Template" global, if still allowed, else the default one. */
