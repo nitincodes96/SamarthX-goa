@@ -40,6 +40,7 @@ import * as migration_20261223_105517_remove_nav_alignment from './20261223_1055
 import * as migration_20261224_090000_add_template_04 from './20261224_090000_add_template_04';
 import * as migration_20261226_100000_template_permissions from './20261226_100000_template_permissions';
 import * as migration_20261226_140000_remove_default_template from './20261226_140000_remove_default_template';
+import * as migration_20261226_180000_add_template_05 from './20261226_180000_add_template_05';
 
 export const migrations = [
   {
@@ -251,5 +252,10 @@ export const migrations = [
     up: migration_20261226_140000_remove_default_template.up,
     down: migration_20261226_140000_remove_default_template.down,
     name: '20261226_140000_remove_default_template',
+  },
+  {
+    up: migration_20261226_180000_add_template_05.up,
+    down: migration_20261226_180000_add_template_05.down,
+    name: '20261226_180000_add_template_05',
   },
 ];
