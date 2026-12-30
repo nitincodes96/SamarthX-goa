@@ -44,6 +44,7 @@ import * as migration_20261226_180000_add_template_05 from './20261226_180000_ad
 import * as migration_20261229_120000_add_template_06 from './20261229_120000_add_template_06';
 import * as migration_20261230_130000_add_template_07 from './20261230_130000_add_template_07';
 import * as migration_20261230_180000_add_template_08 from './20261230_180000_add_template_08';
+import * as migration_20261231_120000_add_template_09 from './20261231_120000_add_template_09';
 
 export const migrations = [
   {
@@ -275,5 +276,10 @@ export const migrations = [
     up: migration_20261230_180000_add_template_08.up,
     down: migration_20261230_180000_add_template_08.down,
     name: '20261230_180000_add_template_08',
+  },
+  {
+    up: migration_20261231_120000_add_template_09.up,
+    down: migration_20261231_120000_add_template_09.down,
+    name: '20261231_120000_add_template_09',
   },
 ];

@@ -5127,6 +5127,7 @@ export interface TemplateSetting {
         | 'template-06'
         | 'template-07'
         | 'template-08'
+        | 'template-09'
       )[]
     | null;
   /**
@@ -5140,7 +5141,8 @@ export interface TemplateSetting {
     | 'template-05'
     | 'template-06'
     | 'template-07'
-    | 'template-08';
+    | 'template-08'
+    | 'template-09';
   template01?: {
     /**
      * Leave empty to use the built-in campus illustration. To replace it, upload an .svg file; other image formats are not accepted.
