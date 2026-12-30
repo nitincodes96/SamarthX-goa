@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import Image from 'next/image'
 import Dialog from '../../shared/Dialog'
 import Icon from '../../shared/icons'
-import type { MediaInfo } from '../../shared/media'
+import { ratioOf, type MediaInfo } from '../../shared/media'
 import { Drift } from '../motion/Parallax'
 
 export interface StageImage extends MediaInfo {
@@ -13,9 +13,6 @@ export interface StageImage extends MediaInfo {
 
 /** How far each tile travels while the hero scrolls away. */
 const TRAVEL = [90, 50, 15]
-
-export const ratioOf = (image: MediaInfo) =>
-  image.width && image.height ? `${image.width} / ${image.height}` : '4 / 3'
 
 /** The hero's first three CMS images: one wide, two below it. Each opens full size. */
 export default function HeroMosaic({ images }: { images: StageImage[] }) {

@@ -88,7 +88,7 @@ export function FlexFeatures({ block }: { block: FlexBlockOf<'flexFeatureCards'>
       <div className="t7-modules">
         <ScrollVar as="ul" each className="t7-rules" end="top 45%">
           {cards.map((card, i) => (
-            <li key={card.id || i} className="t7-module">
+            <li key={card.id || i} className={`t7-module ${card.icon ? '' : 't7-module--plain'}`}>
               <Icon name={card.icon} size={40} />
               <div className="t7-module__text">
                 <Text value={card.title} as="h3" className="t7-card__title" />

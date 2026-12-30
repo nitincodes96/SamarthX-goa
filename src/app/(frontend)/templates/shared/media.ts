@@ -23,6 +23,10 @@ export function getMedia(value: unknown, fallbackAlt = ''): MediaInfo | null {
 export const isRasterImage = (media: MediaInfo | null): media is MediaInfo =>
   Boolean(media && /^image\/(png|jpe?g|webp|avif|gif)$/i.test(media.mimeType || 'image/png'))
 
+/** Width over height, for sizing a frame to its image; 4:3 when the CMS has no dimensions. */
+export const ratioOf = (media: MediaInfo) =>
+  media.width && media.height ? media.width / media.height : 4 / 3
+
 export function formatDate(value: string, month: 'short' | 'long' = 'short'): string {
   return new Date(value).toLocaleDateString('en-IN', {
     day: 'numeric',

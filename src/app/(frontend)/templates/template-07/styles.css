@@ -1611,6 +1611,14 @@ html.lenis body {
   grid-column: 2;
 }
 
+:where([data-template="template-07"]) .t7-module--plain {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:where([data-template="template-07"]) .t7-module--plain .t7-points {
+  grid-column: 1;
+}
+
 @container (min-width: 760px) {
   :where([data-template="template-07"]) .t7-module {
     grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 0.9fr);
@@ -1621,6 +1629,14 @@ html.lenis body {
     grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
     grid-column: 3;
     column-gap: 1.5rem;
+  }
+
+  :where([data-template="template-07"]) .t7-module--plain {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  }
+
+  :where([data-template="template-07"]) .t7-module--plain .t7-points {
+    grid-column: 2;
   }
 }
 
