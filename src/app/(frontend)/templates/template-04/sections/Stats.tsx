@@ -1,6 +1,5 @@
 import React from 'react'
 import CountUp from '../motion/CountUp'
-import { Shelf } from '../Decor'
 import { HighlightStrip, highlightLabel } from './HomeHero'
 import { Icon, SectionHead } from '../ui'
 import type { BlockOf } from '../types'
@@ -13,7 +12,7 @@ export const statsItems = (block: StatsBar) => (block.items || []).filter((item)
 /** Items with descriptions read as principles; bare labels are highlights. */
 export const isHighlights = (block: StatsBar) => !statsItems(block).some((item) => item.description?.trim())
 
-/** Principles as white cards on the cream band. */
+/** Principles as ruled columns. */
 export function StatsBand(block: StatsBar) {
   const items = statsItems(block)
   if (!items.length) return null
@@ -21,7 +20,7 @@ export function StatsBand(block: StatsBar) {
   return (
     <section className="t4-section t4-surface">
       <div className="t4-wrap">
-        <ul data-t4-reveal="stagger" className={`t4-cards t4-cards--n${Math.min(items.length, 3)}`}>
+        <ul data-t4-reveal="stagger" className={`t4-cards t4-cards--n${Math.min(items.length, 4)}`}>
           {items.map((item, i) => (
             <li key={item.id || i} className="t4-card">
               <Icon name={item.icon} size={28} className="t4-card__icon" />
@@ -35,12 +34,12 @@ export function StatsBand(block: StatsBar) {
   )
 }
 
-/** Figures on the navy band: serif numbers, label and note, divided by soft rules, a drawn shelf at its foot. */
+/** Figures on the navy band: serif numbers, label and note, divided by soft rules. */
 export function Figures(block: Statistics) {
   const stats = (block.stats || []).filter((s) => s.label || s.numericValue != null)
   if (!stats.length) return null
   return (
-    <section className="t4-section t4-navy t4-figures-band">
+    <section className="t4-section t4-navy">
       <div className="t4-wrap">
         <SectionHead dark heading={block.sectionHeading} description={block.sectionDescription} />
         <ol data-t4-reveal="stagger" className={`t4-figures t4-figures--n${Math.min(stats.length, 4)}`}>
@@ -60,7 +59,6 @@ export function Figures(block: Statistics) {
           ))}
         </ol>
       </div>
-      <Shelf />
     </section>
   )
 }

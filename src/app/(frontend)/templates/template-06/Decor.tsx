@@ -135,3 +135,42 @@ export function LampOff() {
     </div>
   )
 }
+
+/** A reading hall: tall arched windows behind a long table with lamps, laptops and books. */
+export function ReadingTable() {
+  return (
+    <svg className="t6-table" viewBox="0 0 2880 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      {Array.from({ length: 18 }, (_, i) => (
+        <g key={i} transform={`translate(${i * 160 + 80} 0)`}>
+          <path className="t6-table__window" d="M-54 200V60a54 54 0 0 1 108 0v140z" />
+          <path className="t6-table__mullion" d="M-18 200V9M18 200V9M-54 60H54M-54 107H54M-54 154H54" />
+        </g>
+      ))}
+      <path className="t6-table__dark" d="M0 194h2880v6H0z" />
+      {Array.from({ length: 9 }, (_, i) => (
+        <g key={i} transform={`translate(${i * 320 + 160} 0)`}>
+          <polygon className="t6-table__beam" points="-38,112 38,112 92,194 -92,194" />
+          <path className="t6-table__stem" d="M0 98v92" />
+          <path className="t6-table__dark" d="M-20 194v-3a5 5 0 0 1 5-5h30a5 5 0 0 1 5 5v3z" />
+          <path className="t6-table__shade" d="M-44 112v-4a16 16 0 0 1 16-16h56a16 16 0 0 1 16 16v4z" />
+        </g>
+      ))}
+      {Array.from({ length: 8 }, (_, i) => (
+        <g key={i} transform={`translate(${i * 320 + 320} 0)`}>
+          {i % 2 ? (
+            <>
+              <path className="t6-table__shade" d="M-40 182h80v12h-80z" />
+              <path className="t6-table__dark" d="M-34 171h70v11h-70z" />
+              <path className="t6-table__tint" d="M-38 159h66v12h-66z" />
+            </>
+          ) : (
+            <>
+              <path className="t6-table__dark" d="M-36 142a4 4 0 0 1 4-4h64a4 4 0 0 1 4 4v46h-72z" />
+              <path className="t6-table__tint" d="M-46 188h92l-5 6h-82z" />
+            </>
+          )}
+        </g>
+      ))}
+    </svg>
+  )
+}

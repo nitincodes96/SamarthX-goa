@@ -3,7 +3,6 @@ import { resolveForm } from '../../shared/cms'
 import { contactHref, type FormField } from '../../shared/forms'
 import { hasRichText } from '../../shared/RichText'
 import ContactForm from './ContactForm'
-import { Letterbox } from '../Decor'
 import { Icon, RichText, SectionHead } from '../ui'
 import type { BlockOf } from '../types'
 
@@ -11,7 +10,7 @@ type ContactBlock = BlockOf<'contactSection'>
 
 export const supportsContact = (block: ContactBlock) => (block.layout || 'modern') === 'modern'
 
-/** Heading, contact rows and a drawn letterbox on the left, the form on a white card on the right. */
+/** Heading and contact rows on the left, the form on a white card on the right. */
 export default async function Contact(block: ContactBlock) {
   const form = await resolveForm(block.form)
   const items = block.contactItems || []
@@ -39,7 +38,6 @@ export default async function Contact(block: ContactBlock) {
               })}
             </ul>
           )}
-          {form?.id && <Letterbox />}
         </div>
 
         {form?.id && (

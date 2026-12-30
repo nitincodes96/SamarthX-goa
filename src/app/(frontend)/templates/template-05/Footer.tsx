@@ -1,133 +1,112 @@
 import React from 'react'
-import Image from 'next/image'
 import Icon from '../shared/icons'
-import { formatDate, getMedia, isRasterImage } from '../shared/media'
-import type { Footer as FooterData, SiteSetting } from '@/payload-types'
+import { FooterLink, FooterLogos, footerContent, type FooterProps } from '../shared/footer'
 import { inter } from './font'
 
-const SOCIAL_LABELS: Record<string, string> = {
-  facebook: 'Facebook',
-  twitter: 'Twitter / X',
-  instagram: 'Instagram',
-  youtube: 'YouTube',
-  linkedin: 'LinkedIn',
-}
+const TRACES = [
+  'M0 90H150C190 90 190 130 230 130H420',
+  'M0 200H90C130 200 130 165 170 165H300C340 165 340 205 380 205H480',
+  'M250 0V50C250 84 330 70 330 104V165',
+]
 
-/**
- * Template 05 footer on a light tint: logos and social circles on top, then
- * contact and the CMS link columns, then the legal line.
- */
-export default function Footer({ data, siteSettings }: { data: FooterData; siteSettings: SiteSetting | null }) {
-  const logos = [data.logos?.leftLogo, data.logos?.rightLogo]
-    .map((logo) => getMedia(logo, 'Partner logo'))
-    .filter((logo): logo is NonNullable<typeof logo> => Boolean(logo))
-  const { address, email, phone } = data.contactInfo || {}
-  const socials = data.showSocialLinks ? siteSettings?.socialLinks || [] : []
-  const addressLines = (address || '').split('\n').map((line) => line.trim()).filter(Boolean)
-  const siteName = siteSettings?.siteName?.trim() || 'SamarthX'
+const NODES = [
+  [230, 130, 34],
+  [330, 165, 26],
+  [420, 130, 40],
+  [150, 90, 22],
+  [380, 205, 24],
+]
+
+/** Contact panel in the brand colour with a circuit running through it, wired to the link lists below. */
+export default function Footer(props: FooterProps) {
+  const { org, lines, logos, reach, socials, columns, copyright, meta } = footerContent(props)
 
   return (
     <footer className={`t5-footer ${inter.variable}`}>
       <div className="t5-wrap">
-        {(logos.length > 0 || socials.length > 0) && (
-          <div className="t5-footer__top">
-            {logos.length > 0 && (
-              <div className="t5-footer__logos">
-                {logos.map((logo) => (
-                  <Image
-                    key={logo.url}
-                    src={logo.url}
-                    alt={logo.alt}
-                    width={logo.width || 240}
-                    height={logo.height || 80}
-                    sizes="160px"
-                    unoptimized={!isRasterImage(logo)}
-                  />
-                ))}
-              </div>
-            )}
+        <section className="t5-footer__panel" aria-label="Contact">
+          <svg className="t5-footer__art" viewBox="0 0 480 280" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+            <defs>
+              <pattern id="t5-footer-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M40 0H0v40" />
+              </pattern>
+            </defs>
+            <rect className="t5-footer__mesh" width="480" height="280" fill="url(#t5-footer-grid)" />
+            {TRACES.map((d, i) => (
+              <React.Fragment key={d}>
+                <path className="t5-trace" d={d} />
+                <path className="t5-pulse" d={d} pathLength={1} style={{ animationDelay: `${i * 1.3}s` }} />
+              </React.Fragment>
+            ))}
+            {NODES.map(([x, y, s]) => (
+              <g key={`${x}-${y}`} className="t5-footer__node">
+                <rect x={x - s / 2} y={y - s / 2} width={s} height={s} rx={s * 0.22} />
+                <rect x={x - s / 6} y={y - s / 6} width={s / 3} height={s / 3} rx={s * 0.08} />
+              </g>
+            ))}
+          </svg>
+          {(org || lines.length > 0) && (
+            <address>
+              {org && <span className="t5-footer__org">{org}</span>}
+              {lines.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </address>
+          )}
+          {reach.length > 0 && (
+            <ul className="t5-footer__reach">
+              {reach.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href}>
+                    <Icon name={item.icon} size={18} />
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+        <div className="t5-footer__grid">
+          <div className="t5-footer__brand">
+            <FooterLogos logos={logos} className="t5-footer__logos" />
             {socials.length > 0 && (
               <ul className="t5-footer__social" aria-label="Social media">
                 {socials.map((social) => (
-                  <li key={social.id || social.platform}>
-                    <a href={social.url} target="_blank" rel="noopener noreferrer">
-                      <Icon name={social.platform} size={18} />
-                      <span className="sr-only">{SOCIAL_LABELS[social.platform] || social.platform}</span>
+                  <li key={social.key}>
+                    <a href={social.href} target="_blank" rel="noopener noreferrer">
+                      <Icon name={social.icon} size={18} />
+                      <span className="sr-only">{social.label}</span>
                     </a>
                   </li>
                 ))}
               </ul>
             )}
           </div>
-        )}
-
-        <div className="t5-footer__grid">
-          {(addressLines.length > 0 || email || phone) && (
-            <section className="t5-footer__col t5-footer__col--contact" aria-label="Contact">
-              <h2 className="t5-footer__heading">Contact</h2>
-              {addressLines.length > 0 && (
-                <address>
-                  {addressLines.map((line, i) => (
-                    <span key={i} className={i === 0 ? 't5-footer__org' : undefined}>
-                      {line}
-                    </span>
-                  ))}
-                </address>
-              )}
-              <ul className="t5-footer__reach">
-                {email && (
-                  <li>
-                    <a href={`mailto:${email}`}>
-                      <Icon name="Mail" size={18} />
-                      {email}
-                    </a>
-                  </li>
-                )}
-                {phone && (
-                  <li>
-                    <a href={`tel:${phone.split('/')[0].replace(/[^\d+]/g, '')}`}>
-                      <Icon name="Phone" size={18} />
-                      {phone}
-                    </a>
-                  </li>
-                )}
-              </ul>
-            </section>
+          {columns.length > 0 && (
+            <div className={`t5-footer__cols t5-footer__cols--n${Math.min(columns.length, 4)}`}>
+              {columns.map((col) => (
+                <nav key={col.key} aria-label={col.heading || 'Links'}>
+                  {col.heading && <h2 className="t5-footer__heading">{col.heading}</h2>}
+                  <ul>
+                    {col.links.map((link, i) => (
+                      <li key={link.id || i}>
+                        <FooterLink link={link} />
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ))}
+            </div>
           )}
-
-          {data.columns?.map((col, i) => (
-            <nav key={col.id || i} className="t5-footer__col" aria-label={col.heading || 'Links'}>
-              {col.heading && <h2 className="t5-footer__heading">{col.heading}</h2>}
-              <ul className="t5-footer__links">
-                {col.links?.map((link, j) => (
-                  <li key={link.id || j}>
-                    <a
-                      href={link.url || '#'}
-                      {...(link.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
         </div>
       </div>
-
-      <div className="t5-wrap t5-footer__legal">
-        <p>{data.copyrightText || `© ${new Date().getFullYear()} ${siteName}. All rights reserved.`}</p>
-        {data.lastUpdated?.enabled && (
-          <p>
-            {data.lastUpdated.label || 'Last Updated'}:{' '}
-            {formatDate(data.lastUpdated.date || new Date().toISOString())}
-          </p>
-        )}
-        {data.visitorCount?.enabled && (
-          <p>
-            {data.visitorCount.label || 'Total Visitors'}: {(data.visitorCount.count || 0).toLocaleString('en-IN')}
-          </p>
-        )}
+      <div className="t5-footer__bar">
+        <div className="t5-wrap t5-footer__legal">
+          <p>{copyright}</p>
+          {meta.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+        </div>
       </div>
     </footer>
   )

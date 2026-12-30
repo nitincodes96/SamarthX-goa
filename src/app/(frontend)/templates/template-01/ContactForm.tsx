@@ -132,7 +132,7 @@ export default function ContactForm(props: ContactFormProps) {
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="ed-btn ed-btn--lg ed-btn--block"
+        className="ed-btn"
         style={props.buttonColor ? { backgroundColor: props.buttonColor } : undefined}
       >
         {status === 'sending' ? 'Sending…' : props.submitLabel}

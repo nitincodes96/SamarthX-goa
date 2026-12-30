@@ -2,12 +2,11 @@ import React from 'react'
 import { getPageDocuments, getPublishedPage } from '../../shared/cms'
 import { fileFormat, latestFirst } from '../../shared/archive-utils'
 import { formatDate } from '../../shared/media'
-import { Pinboard } from '../Decor'
 import { Btn, Icon, Label, SectionHead } from '../ui'
 
 const SLUG = 'circulars'
 
-/** Home page: the three newest documents of the Circulars page as rows on a cream panel beside a drawn pinboard, titled by that page. */
+/** Home page: the three newest documents of the Circulars page as ruled rows, titled by that page. */
 export default async function CircularsPreview() {
   const [page, all] = await Promise.all([getPublishedPage(SLUG), getPageDocuments(SLUG)])
   const documents = latestFirst(all).slice(0, 3)
@@ -17,9 +16,7 @@ export default async function CircularsPreview() {
   return (
     <section className="t4-section">
       <div className="t4-wrap">
-        <div className="t4-board t4-board--drawn">
-          <Pinboard />
-          <div className="t4-board__main">
+        <div className="t4-board">
           <SectionHead heading={page.title} action={<Btn href={href} variant="soft" icon="ArrowRight">View all</Btn>} />
           <ul data-t4-reveal="stagger" className="t4-board__list">
             {documents.map((doc) => (
@@ -46,7 +43,6 @@ export default async function CircularsPreview() {
               </li>
             ))}
           </ul>
-          </div>
         </div>
       </div>
     </section>

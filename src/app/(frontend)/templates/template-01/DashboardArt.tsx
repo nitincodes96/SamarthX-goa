@@ -1,8 +1,6 @@
 import React from 'react'
 import Icon from './icons'
-import Parallax from './Parallax'
 import Reveal from './Reveal'
-import { DotGrid } from './Decor'
 
 const BARS = [
   [34, 52, 44, 70, 88],
@@ -11,8 +9,6 @@ const BARS = [
   [50, 72, 40, 84, 66],
 ]
 const TREND = 'M0 96C50 92 70 60 120 66s70 26 120-6 90-44 160-48'
-
-const floatClass = (animation?: string | null) => (animation && animation !== 'none' ? 'animate-float' : '')
 
 /** Records travelling from schools to the UDISE+ cloud. */
 function SyncPanel({ count, caption }: { count: number; caption?: string | null }) {
@@ -44,26 +40,22 @@ export default function DashboardArt(props: any) {
 
   if (props.layoutVariant === 'syncStatusPanel') {
     return (
-      <Parallax speed={-0.06}>
-        <Reveal from="right">
-          <SyncPanel count={count} caption={props.syncFooterText} />
-        </Reveal>
-      </Parallax>
+      <Reveal>
+        <SyncPanel count={count} caption={props.syncFooterText} />
+      </Reveal>
     )
   }
 
   return (
-    <div className="ed-dash">
-      <Parallax className="ed-dash__dots" speed={-0.12} fromTop decorative>
-        <DotGrid />
-      </Parallax>
-      <Reveal from="right">
-        <div className={`ed-dash__frame ${props.theme === 'dark' ? 'ed-dash__frame--dark' : ''}`} aria-hidden="true">
-          <div className="ed-dash__bar">
-            <i />
-            <i />
-            <i />
-          </div>
+    <Reveal className="ed-dash">
+      <div className={`ed-dash__frame ${props.theme === 'dark' ? 'ed-dash__frame--dark' : ''}`}>
+        {props.topBadgeValue && (
+          <p className="ed-dash__top">
+            <span>{props.topBadgeLabel}</span>
+            <strong>{props.topBadgeValue}</strong>
+          </p>
+        )}
+        <div aria-hidden="true">
           <div className="ed-dash__charts" style={{ gridTemplateColumns: `repeat(${count}, 1fr)` }}>
             {BARS.slice(0, count).map((bars, i) => (
               <svg key={i} viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -86,27 +78,16 @@ export default function DashboardArt(props: any) {
             <path d={TREND} className="ed-dash__line" />
           </svg>
         </div>
-      </Reveal>
-
-      {props.topBadgeValue && (
-        <Parallax className="ed-dash__top" speed={-0.1} fromTop>
-          <div className={`ed-dash__badge ${floatClass(props.topBadgeAnimation)}`}>
-            <p>{props.topBadgeLabel}</p>
-            <strong>{props.topBadgeValue}</strong>
-          </div>
-        </Parallax>
-      )}
+      </div>
       {(props.bottomSummary || props.bottomChipPrimary) && (
-        <Parallax className="ed-dash__bottom" speed={0.06} fromTop>
-          <div className={`ed-dash__note ${floatClass(props.bottomBadgeAnimation)}`}>
-            <p className="ed-dash__chips">
-              {props.bottomChipPrimary && <span>{props.bottomChipPrimary}</span>}
-              {props.bottomChipSecondary && <span>{props.bottomChipSecondary}</span>}
-            </p>
-            <p style={{ color: props.bottomSummaryColor || undefined }}>{props.bottomSummary}</p>
-          </div>
-        </Parallax>
+        <div className="ed-dash__note">
+          <p className="ed-dash__chips">
+            {props.bottomChipPrimary && <span>{props.bottomChipPrimary}</span>}
+            {props.bottomChipSecondary && <span>{props.bottomChipSecondary}</span>}
+          </p>
+          <p style={{ color: props.bottomSummaryColor || undefined }}>{props.bottomSummary}</p>
+        </div>
       )}
-    </div>
+    </Reveal>
   )
 }

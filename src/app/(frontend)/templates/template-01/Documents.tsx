@@ -3,9 +3,7 @@
 import React, { useState } from 'react'
 import Icon from './icons'
 import Reveal from './Reveal'
-import Parallax from './Parallax'
 import Dialog from './Dialog'
-import { DotGrid } from './Decor'
 
 const fileOf = (doc: any) =>
   typeof doc.file === 'object' && doc.file?.url
@@ -27,12 +25,9 @@ export default function Documents(block: any) {
         { backgroundColor: block.backgroundColor || undefined, ...accent } as React.CSSProperties
       }
     >
-      <Parallax className="ed-docs__dots" speed={-0.12} decorative>
-        <DotGrid cols={5} rows={6} />
-      </Parallax>
       <div className="ed-container">
         {(block.sectionHeading || block.sectionDescription) && (
-          <Reveal className={`ed-head ed-head--${block.headingAlignment || 'center'}`}>
+          <Reveal className="ed-head">
             {block.sectionHeading && <h2 className="ed-h ed-h--h1">{block.sectionHeading}</h2>}
             {block.sectionDescription && (
               <p className="ed-head__text">{block.sectionDescription}</p>
@@ -45,11 +40,9 @@ export default function Documents(block: any) {
             const file = fileOf(doc)
             return (
               <li key={doc.id || i}>
-                <Reveal delay={Math.min(i, 5) * 80} className="ed-full">
+                <Reveal delay={Math.min(i, 5) * 40} className="ed-full">
                   <article className="ed-doc">
-                    <span className="ed-doc__icon">
-                      <Icon name={doc.icon || 'FileText'} size={30} />
-                    </span>
+                    <Icon name={doc.icon || 'FileText'} size={28} className="ed-doc__icon" />
                     <div className="ed-doc__body">
                       <h3>
                         {doc.title}

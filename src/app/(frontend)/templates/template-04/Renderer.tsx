@@ -1,9 +1,8 @@
 import React from 'react'
 import BlockRenderer from '../../components/BlockRenderer'
-import { documentsOf, getPublishedPage } from '../shared/cms'
+import { documentsOf } from '../shared/cms'
 import { getMedia } from '../shared/media'
-import { richTextToPlain } from '../shared/RichText'
-import HomeHero, { heroImages, supportsHomeHero } from './sections/HomeHero'
+import HomeHero, { supportsHomeHero } from './sections/HomeHero'
 import { Figures, StatsBand, isHighlights, statsItems } from './sections/Stats'
 import { Blog, News } from './sections/Articles'
 import CircularsPreview from './sections/CircularsPreview'
@@ -15,14 +14,6 @@ import FlexSection, { isFlexHero, supportsFlexRow, toneOf } from './flex/FlexSec
 import { SectionHead } from './ui'
 import { fonts } from './font'
 import type { PageBlock } from './types'
-
-async function siteHeroImage(): Promise<GalleryImage | null> {
-  const home = await getPublishedPage('home')
-  const hero = home?.layout?.find((b) => b.blockType === 'hero')
-  if (!hero || hero.blockType !== 'hero') return null
-  const images = heroImages(hero, richTextToPlain(hero.showcaseTitle) || 'SamarthX')
-  return images[1] || images[0] || null
-}
 
 /**
  * Renders a page in template 04. Blocks it does not design fall back to the
@@ -38,7 +29,7 @@ export default async function Template04Page({ blocks, title }: { blocks: PageBl
   if (!isHome) {
     const first = all[0]
     if (first?.blockType === 'flexibleRow' && isFlexHero(first)) {
-      hero = <AboutHero row={first} title={title} image={await siteHeroImage()} />
+      hero = <AboutHero row={first} title={title} />
       rest = all.slice(1)
     } else if (all.some((b) => b.blockType === 'documentList')) {
       hero = <ArchiveHero title={title} documents={documents} />
@@ -103,7 +94,6 @@ export default async function Template04Page({ blocks, title }: { blocks: PageBl
               <div data-t4-reveal>
                 <Gallery
                   images={shots}
-                  variant="shots"
                   zoomable={block.enableLightbox !== false}
                   sizes="(min-width: 1024px) 420px, 60vw"
                 />

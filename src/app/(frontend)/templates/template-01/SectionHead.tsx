@@ -4,20 +4,18 @@ import Reveal from './Reveal'
 
 const isFilled = (value: any) => (typeof value === 'object' ? hasRichText(value) : Boolean(value))
 
-/** Section heading and description; each may be plain text or Lexical rich text. */
+/** Heading on the left, description on the right; each may be plain text or Lexical rich text. */
 export default function SectionHead({
   heading,
   description,
-  alignment,
 }: {
   heading?: any
   description?: any
-  alignment?: string | null
 }) {
   if (!isFilled(heading) && !isFilled(description)) return null
 
   return (
-    <Reveal className={`ed-head ed-head--${alignment || 'center'}`}>
+    <Reveal className="ed-head">
       {typeof heading === 'object' ? (
         <RichText data={heading} />
       ) : (
@@ -36,7 +34,7 @@ export function BottomLink({ link }: { link?: any }) {
   if (!link?.enabled || !link.label || !link.url) return null
   return (
     <p className="ed-bottom-link">
-      <a href={link.url} className="ed-btn ed-btn--lg">
+      <a href={link.url} className="ed-btn ed-btn--outline">
         {link.label}
       </a>
     </p>

@@ -4,7 +4,7 @@ import Footer from './Footer'
 import EditorialRenderer, { EDITORIAL_SLUGS } from './EditorialRenderer'
 import './styles.css'
 
-/** Template 01 — Editorial: airy layout, line-art decoration and a drawn campus hero. */
+/** Template 01 — Editorial: square, ruled layout with a drawn school elevation in the hero. */
 const template01: SiteTemplate = {
   slug: 'template-01',
   label: 'Editorial',

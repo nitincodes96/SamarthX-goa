@@ -1,9 +1,8 @@
 import React from 'react'
 import Image from 'next/image'
+import Icon from './icons'
 import Reveal from './Reveal'
-import Parallax from './Parallax'
 import SectionHead, { BottomLink } from './SectionHead'
-import { DotGrid, Wedge } from './Decor'
 import { getArticles } from './articles'
 import { formatDate, getMedia } from './shared'
 
@@ -15,26 +14,18 @@ export default async function Blogs(block: any) {
 
   return (
     <section className="ed-blogs" style={{ backgroundColor: block.backgroundColor || undefined }}>
-      <Parallax className="ed-blogs__wedge" speed={-0.2} rotate={20} decorative>
-        <Wedge />
-      </Parallax>
-      <Parallax className="ed-blogs__dots" speed={0.12} decorative>
-        <DotGrid cols={4} rows={6} />
-      </Parallax>
       <div className="ed-container">
         <SectionHead
           heading={block.sectionHeading}
           description={block.sectionDescription}
-          alignment={block.headingAlignment}
         />
         <ul className="ed-blogs__grid" style={{ '--cols': Number(block.columns) || 4 } as React.CSSProperties}>
           {articles.map((article, i) => {
             const image = getMedia(article.image)
             return (
               <li key={article.id}>
-                <Reveal delay={(i % 4) * 110} className="ed-full">
+                <Reveal delay={(i % 4) * 60} className="ed-full">
                   <article className="ed-card">
-                    {article.category && <p className="ed-card__category">{article.category}</p>}
                     <div className="ed-card__media">
                       {image && (
                         <Image
@@ -44,18 +35,18 @@ export default async function Blogs(block: any) {
                           sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                         />
                       )}
-                      {article.date && (
-                        <time className="ed-card__date" dateTime={article.date}>
-                          {formatDate(article.date)}
-                        </time>
-                      )}
                     </div>
+                    <p className="ed-meta">
+                      {article.category && <span>{article.category}</span>}
+                      {article.date && <time dateTime={article.date}>{formatDate(article.date)}</time>}
+                      {article.readTime && <span>{article.readTime}</span>}
+                    </p>
                     <h3>{article.title}</h3>
-                    {article.readTime && <p className="ed-meta">{article.readTime}</p>}
                     {article.excerpt && <p className="ed-card__excerpt">{article.excerpt}</p>}
                     {article.url && (
-                      <a href={article.url} className="ed-btn ed-btn--sm ed-stretch">
-                        Read More<span className="sr-only">: {article.title}</span>
+                      <a href={article.url} className="ed-card__more ed-stretch">
+                        Read more<span className="sr-only">: {article.title}</span>
+                        <Icon name="ArrowRight" size={18} />
                       </a>
                     )}
                   </article>

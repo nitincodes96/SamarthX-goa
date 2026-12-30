@@ -1,11 +1,4 @@
-import { Figtree, Libre_Caslon_Text } from 'next/font/google'
-
-const sans = Figtree({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-t4-sans',
-  display: 'swap',
-})
+import { Libre_Caslon_Text } from 'next/font/google'
 
 const serif = Libre_Caslon_Text({
   subsets: ['latin'],
@@ -15,4 +8,4 @@ const serif = Libre_Caslon_Text({
   display: 'swap',
 })
 
-export const fonts = `${sans.variable} ${serif.variable}`
+export const fonts = serif.variable

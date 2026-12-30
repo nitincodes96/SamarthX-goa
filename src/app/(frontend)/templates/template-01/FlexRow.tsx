@@ -2,144 +2,100 @@ import React from 'react'
 import Icon from './icons'
 import RichText from './RichText'
 import Reveal from './Reveal'
-import Parallax from './Parallax'
 import SectionHead from './SectionHead'
 import DashboardArt from './DashboardArt'
-import { DashedLoop, DashedTrail, DotGrid, Wedge } from './Decor'
-import { isDarkColor, linkTarget } from './shared'
+import { cellColumns, isDarkColor, linkTarget } from './shared'
 
 const isLexical = (v: any) => Boolean(v?.root)
-const gridVars = (columns: unknown, fallback: number) =>
-  ({ '--cols': Math.min(4, Math.max(1, Number(columns) || fallback)) }) as React.CSSProperties
 
-/** Editors can set a hover lift, pulse or float per card. */
-const MOTION: Record<string, string> = {
-  hoverLift: 'ed-lift',
-  pulse: 'animate-pulse-slow',
-  float: 'animate-bounce-slow',
-}
-const motionClass = (animation?: string | null) => MOTION[animation || ''] || ''
-
-/**
- * In a single row, neighbouring cards drift in opposite directions. Grids with more
- * rows drift as one, since uneven rows would otherwise run into each other.
- */
-const DRIFT = [0.04, -0.03, 0.03, -0.04]
-
-function Drift({
-  index,
-  cols,
-  count,
-  children,
-}: {
-  index: number
-  cols: number
-  count: number
-  children: React.ReactNode
-}) {
-  const speed = count > cols ? DRIFT[0] : DRIFT[index % DRIFT.length]
-  return (
-    <Parallax className="ed-drift" speed={speed}>
-      {children}
-    </Parallax>
-  )
-}
-
-interface ShellProps {
-  tone?: string | null
-  index: number
+interface CellProps {
+  icon?: string | null
   dark?: boolean
-  className?: string
-  icon: React.ReactNode
+  align?: string | null
+  /** Editors can ask for a hover effect per card. */
+  animation?: string | null
   children: React.ReactNode
 }
 
-/** The shared card: numbered, with a tinted icon tile, an accent bar and a corner shape. */
-function CardShell({ tone, index, dark, className = '', icon, children }: ShellProps) {
+function Cell({ icon, dark, align, animation, children }: CellProps) {
   return (
-    <div
-      className={`ed-feat ${dark ? 'ed-feat--dark' : ''} ${className}`}
-      style={tone ? ({ '--tone': tone } as React.CSSProperties) : undefined}
+    <li
+      className={[
+        'ed-cell',
+        dark && 'ed-cell--dark',
+        align && align !== 'left' && `ed-cell--${align}`,
+        animation === 'hoverLift' && 'ed-cell--hover',
+      ]
+        .filter(Boolean)
+        .join(' ')}
     >
-      <span className="ed-feat__index" aria-hidden="true">
-        {String(index + 1).padStart(2, '0')}
-      </span>
-      <span className="ed-feat__icon">{icon}</span>
-      <div className="ed-feat__body">{children}</div>
-      <svg className="ed-feat__corner" viewBox="0 0 60 60" aria-hidden="true">
-        <path d="M60 0v60H0C33 60 60 33 60 0Z" />
-      </svg>
-    </div>
+      <Icon name={icon} size={30} />
+      <div>{children}</div>
+    </li>
   )
 }
+
+const Cells = ({ cols, count, children }: { cols: number; count: number; children: React.ReactNode }) => (
+  <Reveal>
+    <ul className="ed-cells" style={cellColumns(cols, count)}>
+      {children}
+    </ul>
+  </Reveal>
+)
 
 const colsOf = (columns: unknown, fallback: number) =>
   Math.min(4, Math.max(1, Number(columns) || fallback))
 
 function StatsCards({ columns, cards }: any) {
+  if (!cards?.length) return null
   return (
-    <ul className="ed-grid" style={gridVars(columns, 4)}>
-      {cards?.map((card: any, i: number) => (
-        <li key={card.id || i}>
-          <Drift index={i} cols={colsOf(columns, 4)} count={cards.length}>
-            <Reveal delay={i * 100} className="ed-full">
-              <CardShell
-                tone={card.iconColor}
-                index={i}
-                className={`ed-figure ${motionClass(card.animation)}`}
-                icon={<Icon name={card.icon} size={30} color={card.iconColor} />}
-              >
-                <p className="ed-figure__label">{card.label}</p>
-                <p
-                  className={`ed-figure__value ${card.value?.length > 9 ? 'ed-figure__value--long' : ''}`}
-                >
-                  {card.value}
-                </p>
-                {(card.trend || card.trendLabel) && (
-                  <p className="ed-figure__trend">
-                    {card.trend && <strong>{card.trend}</strong>} {card.trendLabel}
-                  </p>
-                )}
-              </CardShell>
-            </Reveal>
-          </Drift>
-        </li>
+    <Cells cols={colsOf(columns, 4)} count={cards.length}>
+      {cards.map((card: any, i: number) => (
+        <Cell key={card.id || i} icon={card.icon} animation={card.animation}>
+          <p className={`ed-cell__value ${card.value?.length > 9 ? 'ed-cell__value--long' : ''}`}>{card.value}</p>
+          <p className="ed-cell__title">{card.label}</p>
+          {(card.trend || card.trendLabel) && (
+            <p className="ed-cell__text">
+              {card.trend && <strong>{card.trend}</strong>} {card.trendLabel}
+            </p>
+          )}
+        </Cell>
       ))}
-    </ul>
+    </Cells>
   )
 }
 
 function FeatureCards({ columns, cardStyle, cards }: any) {
+  if (!cards?.length) return null
   // One card on its own reads better as open text than as a lone box.
-  const single = cards?.length === 1
-  const cols = single ? 1 : colsOf(columns, 3)
+  if (cards.length === 1) {
+    return (
+      <Reveal>
+        <article className="ed-open">
+          <Icon name={cards[0].icon} size={40} />
+          <ModuleBody card={cards[0]} />
+        </article>
+      </Reveal>
+    )
+  }
   return (
-    <ul className="ed-grid" style={single ? gridVars(1, 1) : gridVars(columns, 3)}>
-      {cards?.map((card: any, i: number) => (
-        <li key={card.id || i}>
-          <Drift index={i} cols={cols} count={cards.length}>
-            <Reveal delay={i * 100} className="ed-full">
-              <article
-                className={`ed-module ${single ? 'ed-module--open' : ''}`}
-                style={{ '--accent': card.accentColor || 'var(--ed-ink)' } as React.CSSProperties}
-              >
-                <ModuleBody
-                  card={card}
-                  single={single}
-                  index={i}
-                  dark={cardStyle === 'darkGlass'}
-                />
-              </article>
-            </Reveal>
-          </Drift>
-        </li>
+    <Cells cols={colsOf(columns, 3)} count={cards.length}>
+      {cards.map((card: any, i: number) => (
+        <Cell
+          key={card.id || i}
+          icon={card.icon}
+          dark={cardStyle === 'darkGlass'}
+          animation={card.animation}
+        >
+          <ModuleBody card={card} />
+        </Cell>
       ))}
-    </ul>
+    </Cells>
   )
 }
 
-function ModuleBody({ card, single, index, dark }: any) {
-  const content = (
+function ModuleBody({ card }: any) {
+  return (
     <>
       {card.subtitle && <p className="ed-module__subtitle">{card.subtitle}</p>}
       {isLexical(card.title) ? (
@@ -148,73 +104,38 @@ function ModuleBody({ card, single, index, dark }: any) {
         card.title && <h3 className="ed-module__title">{card.title}</h3>
       )}
       {isLexical(card.description) ? (
-        <RichText data={card.description} className="ed-module__text" />
+        <RichText data={card.description} className="ed-cell__text" />
       ) : (
-        card.description && <p className="ed-module__text">{card.description}</p>
+        card.description && <p className="ed-cell__text">{card.description}</p>
       )}
       {card.points?.length > 0 && (
         <ul className="ed-points">
           {card.points.map((point: any, j: number) =>
-            point.text ? (
-              <li key={point.id || j}>
-                <Icon name="Check" size={16} />
-                {point.text}
-              </li>
-            ) : null,
+            point.text ? <li key={point.id || j}>{point.text}</li> : null,
           )}
         </ul>
       )}
     </>
   )
-  if (single) {
-    return (
-      <>
-        <Icon name={card.icon} size={44} color={card.iconColor} />
-        {content}
-      </>
-    )
-  }
-  return (
-    <CardShell
-      tone={card.accentColor || card.iconColor}
-      index={index}
-      dark={dark}
-      className={motionClass(card.animation)}
-      icon={<Icon name={card.icon} size={32} color={card.iconColor} />}
-    >
-      {content}
-    </CardShell>
-  )
 }
 
 function HighlightCards({ columns, theme, cards, iconAlignment }: any) {
-  const cols = Math.min(3, Number(columns) || 2)
-  // A short last row widens to close the gap instead of leaving a hole.
-  const wideTail = cols === 3 && cards?.length % 3 === 2
+  if (!cards?.length) return null
   return (
-    <ul
-      className={`ed-tiles ed-tiles--${theme === 'dark' ? 'dark' : 'light'} ${wideTail ? 'ed-tiles--wide-tail' : ''}`}
-      style={gridVars(cols, 2)}
-    >
-      {cards?.map((card: any, i: number) => (
-        <li key={card.id || i}>
-          <Drift index={i} cols={cols} count={cards.length}>
-            <Reveal delay={i * 80} className="ed-full">
-              <CardShell
-                tone={card.iconColor}
-                index={i}
-                dark={theme === 'dark'}
-                className={`ed-tile ed-tile--${iconAlignment || 'left'} ${motionClass(card.animation)}`}
-                icon={<Icon name={card.icon} size={28} color={card.iconColor} />}
-              >
-                <h3>{card.title}</h3>
-                {card.description && <p>{card.description}</p>}
-              </CardShell>
-            </Reveal>
-          </Drift>
-        </li>
+    <Cells cols={Math.min(3, Number(columns) || 2)} count={cards.length}>
+      {cards.map((card: any, i: number) => (
+        <Cell
+          key={card.id || i}
+          icon={card.icon}
+          dark={theme === 'dark'}
+          align={iconAlignment}
+          animation={card.animation}
+        >
+          <h3 className="ed-cell__title">{card.title}</h3>
+          {card.description && <p className="ed-cell__text">{card.description}</p>}
+        </Cell>
       ))}
-    </ul>
+    </Cells>
   )
 }
 
@@ -227,10 +148,10 @@ function Buttons({ alignment, buttons }: any) {
             key={btn.id || i}
             href={btn.url}
             {...linkTarget(btn.openInNewTab)}
-            className={`ed-btn ed-btn--pill ${['outline', 'ghost'].includes(btn.variant) ? 'ed-btn--outline' : ''}`}
+            className={`ed-btn ${['outline', 'ghost'].includes(btn.variant) ? 'ed-btn--outline' : ''}`}
           >
             {btn.label}
-            <Icon name={btn.icon} size={20} />
+            <Icon name={btn.icon} size={18} />
           </a>
         ) : null,
       )}
@@ -300,32 +221,10 @@ export default function FlexRow(block: any) {
       className={`ed-flex ${hero ? 'ed-flex--hero' : ''} ${dark ? 'ed-flex--dark' : ''}`}
       style={{ backgroundColor: sectionBgColor || undefined }}
     >
-      {hero && (
-        <>
-          <Parallax className="ed-flex__loop" speed={0.2} fromTop decorative>
-            <DashedLoop className="ed-in ed-in--corner" />
-          </Parallax>
-          <Parallax className="ed-flex__trail" speed={-0.16} fromTop decorative>
-            <DashedTrail className="ed-in ed-in--left" />
-          </Parallax>
-        </>
-      )}
-      {dark && (
-        <>
-          <Parallax className="ed-flex__dots" speed={-0.14} decorative>
-            <DotGrid cols={8} rows={5} />
-          </Parallax>
-          <Parallax className="ed-flex__wedge" speed={0.16} rotate={-18} decorative>
-            <Wedge />
-          </Parallax>
-        </>
-      )}
-
       <div className="ed-container">
         <SectionHead
           heading={block.sectionHeading}
           description={block.sectionDescription}
-          alignment={block.headingAlignment}
         />
         <div
           className="ed-flex__grid"

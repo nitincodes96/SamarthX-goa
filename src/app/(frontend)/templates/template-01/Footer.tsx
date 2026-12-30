@@ -1,8 +1,6 @@
 import React from 'react'
 import Image from 'next/image'
 import Icon from './icons'
-import Parallax from './Parallax'
-import { DotGrid } from './Decor'
 
 interface FooterData {
   columns?:
@@ -87,10 +85,6 @@ export default function Footer({ data, siteSettings }: FooterProps) {
 
   return (
     <footer className="site-footer">
-      <Parallax className="site-footer__dots" speed={-0.1} decorative>
-        <DotGrid cols={7} rows={4} />
-      </Parallax>
-
       <div className="site-footer__inner">
         <div className="site-footer__brand">
           {logos.length > 0 && (
@@ -184,6 +178,10 @@ export default function Footer({ data, siteSettings }: FooterProps) {
               </ul>
             </div>
           )}
+
+          <p className="site-footer__mark" aria-hidden="true">
+            Samarth<span>X</span>
+          </p>
         </div>
 
         <div className="site-footer__base">
@@ -204,13 +202,6 @@ export default function Footer({ data, siteSettings }: FooterProps) {
           )}
         </div>
       </div>
-
-      {/* An oversized, fading wordmark that the page settles onto. */}
-      <Parallax className="site-footer__mark" speed={-0.1} decorative>
-        <p>
-          Samarth<span>X</span>
-        </p>
-      </Parallax>
     </footer>
   )
 }

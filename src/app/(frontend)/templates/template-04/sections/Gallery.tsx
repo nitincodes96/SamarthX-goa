@@ -12,38 +12,31 @@ export interface GalleryImage extends MediaInfo {
   caption?: string | null
 }
 
-/**
- * CMS images filling rounded tiles. `hero` sets one large tile beside
- * two small ones; `shots` lays them as short tiles in each image's own shape, with captions. Tiles open
- * full size when `zoomable`.
- */
+/** CMS images as tiles in each image's own shape, with captions. Tiles open full size when `zoomable`. */
 const ratio = (image: GalleryImage) =>
   image.width && image.height ? Math.min(Math.max(image.width / image.height, 0.6), 2.4) : 4 / 3
 
-export default function Gallery({ images, variant, zoomable = true, priority = false, sizes }: {
+export default function Gallery({ images, zoomable = true, sizes }: {
   images: GalleryImage[]
-  variant: 'hero' | 'shots'
   zoomable?: boolean
-  priority?: boolean
   sizes: string
 }) {
   const [open, setOpen] = useState<number | null>(null)
-  const shown = variant === 'hero' ? images.slice(0, 3) : images
-  if (!shown.length) return null
-  const active = open === null ? null : shown[open]
+  if (!images.length) return null
+  const active = open === null ? null : images[open]
 
   return (
     <>
-      <ul className={`t4-gallery t4-gallery--${variant} t4-gallery--n${Math.min(shown.length, 4)}`}>
-        {shown.map((image, i) => {
+      <ul className="t4-gallery t4-gallery--shots">
+        {images.map((image, i) => {
           const picture = (
-            <Image src={image.url} alt={image.alt} fill priority={priority && i === 0} sizes={sizes} className={variant === 'shots' ? 't4-contain' : 't4-cover'} />
+            <Image src={image.url} alt={image.alt} fill sizes={sizes} className="t4-contain" />
           )
           return (
             <li
               key={image.key}
               className="t4-gallery__item"
-              style={variant === 'shots' ? ({ '--r': ratio(image) } as React.CSSProperties) : undefined}
+              style={{ '--r': ratio(image) } as React.CSSProperties}
             >
               {zoomable ? (
                 <button type="button" className="t4-gallery__tile" onClick={() => setOpen(i)} aria-label={`Enlarge image: ${image.alt}`}>
@@ -52,7 +45,7 @@ export default function Gallery({ images, variant, zoomable = true, priority = f
               ) : (
                 <div className="t4-gallery__tile">{picture}</div>
               )}
-              {variant === 'shots' && (image.title?.trim() || image.caption?.trim()) && (
+              {(image.title?.trim() || image.caption?.trim()) && (
                 <p className="t4-gallery__caption">
                   {image.title?.trim() && <strong>{image.title.trim()}</strong>}
                   {image.caption?.trim() && <span>{image.caption.trim()}</span>}

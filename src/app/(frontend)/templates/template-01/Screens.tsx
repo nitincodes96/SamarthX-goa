@@ -4,9 +4,7 @@ import React, { useState } from 'react'
 import Image from 'next/image'
 import Icon from './icons'
 import Reveal from './Reveal'
-import Parallax from './Parallax'
 import Dialog from './Dialog'
-import { DashedLoop, DashedTrail, DotGrid } from './Decor'
 import { getMedia } from './shared'
 
 export default function Screens(block: any) {
@@ -18,21 +16,16 @@ export default function Screens(block: any) {
   if (!shots.length) return null
 
   const device = block.showDeviceFrame ? block.deviceType || 'laptop' : 'none'
+  // One or two phones are narrow enough to stand beside the heading.
+  const beside = device === 'phone' && shots.length <= 2
   const zoomable = block.enableLightbox !== false
   const active = open === null ? null : shots[open]
 
   return (
     <section className="ed-screens" style={{ backgroundColor: block.backgroundColor || undefined }}>
-      <Parallax className="ed-screens__trail" speed={-0.14} decorative>
-        <DashedTrail />
-      </Parallax>
-      <Parallax className="ed-screens__loop" speed={0.16} decorative>
-        <DashedLoop />
-      </Parallax>
-
-      <div className="ed-container">
+      <div className={`ed-container ${beside ? 'ed-screens__beside' : ''}`}>
         {(block.sectionHeading || block.sectionDescription) && (
-          <Reveal className={`ed-head ed-head--${block.headingAlignment || 'center'}`}>
+          <Reveal className="ed-head">
             {block.sectionHeading && <h2 className="ed-h ed-h--h1">{block.sectionHeading}</h2>}
             {block.sectionDescription && <p className="ed-head__text">{block.sectionDescription}</p>}
           </Reveal>
@@ -57,13 +50,7 @@ export default function Screens(block: any) {
             )
             return (
               <li key={shot.id || i}>
-                {i % 2 === 0 && (
-                  <Parallax className="ed-screens__dots" speed={-0.16} decorative>
-                    <DotGrid cols={6} rows={7} />
-                  </Parallax>
-                )}
-                <Parallax speed={i % 2 ? -0.05 : 0.03}>
-                  <Reveal delay={i * 130}>
+                  <Reveal delay={i * 60}>
                     {zoomable ? (
                       <button
                         type="button"
@@ -83,7 +70,6 @@ export default function Screens(block: any) {
                       </div>
                     )}
                   </Reveal>
-                </Parallax>
               </li>
             )
           })}

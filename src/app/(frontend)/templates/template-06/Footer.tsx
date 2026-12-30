@@ -1,132 +1,79 @@
 import React from 'react'
-import Image from 'next/image'
 import Icon from '../shared/icons'
-import { formatDate, getMedia, isRasterImage } from '../shared/media'
-import type { Footer as FooterData, SiteSetting } from '@/payload-types'
+import { FooterLink, FooterLogos, footerContent, type FooterProps } from '../shared/footer'
+import { ReadingTable } from './Decor'
 
-const SOCIAL_LABELS: Record<string, string> = {
-  facebook: 'Facebook',
-  twitter: 'Twitter / X',
-  instagram: 'Instagram',
-  youtube: 'YouTube',
-  linkedin: 'LinkedIn',
-}
-
-/**
- * template 06 footer on a light tint: logos and social circles on top, then
- * contact and the CMS link columns, then the legal line.
- */
-export default function Footer({ data, siteSettings }: { data: FooterData; siteSettings: SiteSetting | null }) {
-  const logos = [data.logos?.leftLogo, data.logos?.rightLogo]
-    .map((logo) => getMedia(logo, 'Partner logo'))
-    .filter((logo): logo is NonNullable<typeof logo> => Boolean(logo))
-  const { address, email, phone } = data.contactInfo || {}
-  const socials = data.showSocialLinks ? siteSettings?.socialLinks || [] : []
-  const addressLines = (address || '').split('\n').map((line) => line.trim()).filter(Boolean)
-  const siteName = siteSettings?.siteName?.trim() || 'SamarthX'
+/** A reading room: the footer's content above a long library table, its front edge the legal bar. */
+export default function Footer(props: FooterProps) {
+  const { org, lines, logos, reach, socials, columns, copyright, meta } = footerContent(props)
 
   return (
     <footer className="t6-footer">
-      <div className="t6-wrap">
-        {(logos.length > 0 || socials.length > 0) && (
-          <div className="t6-footer__top">
-            {logos.length > 0 && (
-              <div className="t6-footer__logos">
-                {logos.map((logo) => (
-                  <Image
-                    key={logo.url}
-                    src={logo.url}
-                    alt={logo.alt}
-                    width={logo.width || 240}
-                    height={logo.height || 80}
-                    sizes="160px"
-                    unoptimized={!isRasterImage(logo)}
-                  />
+      <div className="t6-wrap t6-footer__grid">
+        <section className="t6-footer__brand" aria-label="Address">
+          <FooterLogos logos={logos} className="t6-footer__logos" />
+          {(org || lines.length > 0) && (
+            <address>
+              {org && <span className="t6-footer__org">{org}</span>}
+              {lines.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </address>
+          )}
+        </section>
+        {columns.length > 0 && (
+          <div className={`t6-footer__cols t6-footer__cols--n${Math.min(columns.length, 4)}`}>
+            {columns.map((col) => (
+              <nav key={col.key} aria-label={col.heading || 'Links'}>
+                {col.heading && <h2 className="t6-footer__heading">{col.heading}</h2>}
+                <ul>
+                  {col.links.map((link, i) => (
+                    <li key={link.id || i}>
+                      <FooterLink link={link} />
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
+        )}
+        {(reach.length > 0 || socials.length > 0) && (
+          <section className="t6-footer__card" aria-label="Contact">
+            {reach.length > 0 && (
+              <ul className="t6-footer__reach">
+                {reach.map((item) => (
+                  <li key={item.href}>
+                    <a href={item.href}>
+                      <Icon name={item.icon} size={20} />
+                      <span>{item.label}</span>
+                    </a>
+                  </li>
                 ))}
-              </div>
+              </ul>
             )}
             {socials.length > 0 && (
               <ul className="t6-footer__social" aria-label="Social media">
                 {socials.map((social) => (
-                  <li key={social.id || social.platform}>
-                    <a href={social.url} target="_blank" rel="noopener noreferrer">
-                      <Icon name={social.platform} size={18} />
-                      <span className="sr-only">{SOCIAL_LABELS[social.platform] || social.platform}</span>
+                  <li key={social.key}>
+                    <a href={social.href} target="_blank" rel="noopener noreferrer">
+                      <Icon name={social.icon} size={18} />
+                      <span className="sr-only">{social.label}</span>
                     </a>
                   </li>
                 ))}
               </ul>
             )}
-          </div>
+          </section>
         )}
-
-        <div className="t6-footer__grid">
-          {(addressLines.length > 0 || email || phone) && (
-            <section className="t6-footer__col t6-footer__col--contact" aria-label="Contact">
-              <h2 className="t6-footer__heading">Contact</h2>
-              {addressLines.length > 0 && (
-                <address>
-                  {addressLines.map((line, i) => (
-                    <span key={i} className={i === 0 ? 't6-footer__org' : undefined}>
-                      {line}
-                    </span>
-                  ))}
-                </address>
-              )}
-              <ul className="t6-footer__reach">
-                {email && (
-                  <li>
-                    <a href={`mailto:${email}`}>
-                      <Icon name="Mail" size={18} />
-                      {email}
-                    </a>
-                  </li>
-                )}
-                {phone && (
-                  <li>
-                    <a href={`tel:${phone.split('/')[0].replace(/[^\d+]/g, '')}`}>
-                      <Icon name="Phone" size={18} />
-                      {phone}
-                    </a>
-                  </li>
-                )}
-              </ul>
-            </section>
-          )}
-
-          {data.columns?.map((col, i) => (
-            <nav key={col.id || i} className="t6-footer__col" aria-label={col.heading || 'Links'}>
-              {col.heading && <h2 className="t6-footer__heading">{col.heading}</h2>}
-              <ul className="t6-footer__links">
-                {col.links?.map((link, j) => (
-                  <li key={link.id || j}>
-                    <a
-                      href={link.url || '#'}
-                      {...(link.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+      </div>
+      <ReadingTable />
+      <div className="t6-footer__legal">
+        <div className="t6-wrap">
+          <p>{copyright}</p>
+          {meta.map((line) => (
+            <p key={line}>{line}</p>
           ))}
         </div>
-      </div>
-
-      <div className="t6-wrap t6-footer__legal">
-        <p>{data.copyrightText || `© ${new Date().getFullYear()} ${siteName}. All rights reserved.`}</p>
-        {data.lastUpdated?.enabled && (
-          <p>
-            {data.lastUpdated.label || 'Last Updated'}:{' '}
-            {formatDate(data.lastUpdated.date || new Date().toISOString())}
-          </p>
-        )}
-        {data.visitorCount?.enabled && (
-          <p>
-            {data.visitorCount.label || 'Total Visitors'}: {(data.visitorCount.count || 0).toLocaleString('en-IN')}
-          </p>
-        )}
       </div>
     </footer>
   )

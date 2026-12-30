@@ -2,41 +2,6 @@ import React from 'react'
 
 const line = { pathLength: 1, 'data-draw': '', vectorEffect: 'non-scaling-stroke' } as const
 
-/** Corners of the hero's brand panel: hairline arcs, a dot grid and plus signs behind the cards. */
-export function StageShapes() {
-  return (
-    <div data-t3-reveal className="t3-ill t3-shapes" aria-hidden="true">
-      <svg className="t3-shapes__arcs" viewBox="0 0 160 160" focusable="false">
-        <path className="t3-shapes__quarter" d="M0 0h72A72 72 0 0 1 0 72Z" />
-        <path d="M0 100A100 100 0 0 0 100 0" {...line} />
-        <path d="M0 128A128 128 0 0 0 128 0" {...line} />
-        <path className="t3-shapes__orbit" d="M0 156A156 156 0 0 0 156 0" />
-      </svg>
-      <svg className="t3-shapes__dots" viewBox="0 0 132 84" focusable="false">
-        {Array.from({ length: 24 }, (_, i) => (
-          <circle
-            key={i}
-            cx={6 + (i % 6) * 24}
-            cy={6 + Math.floor(i / 6) * 24}
-            r="3.5"
-            style={{ animationDelay: `${(i % 6) * 0.18 + Math.floor(i / 6) * 0.1}s` }}
-          />
-        ))}
-      </svg>
-      <svg className="t3-shapes__plus t3-shapes__plus--a" viewBox="0 0 24 24" focusable="false">
-        <path d="M12 2v20M2 12h20" />
-      </svg>
-      <svg className="t3-shapes__plus t3-shapes__plus--b" viewBox="0 0 24 24" focusable="false">
-        <path d="M12 2v20M2 12h20" />
-      </svg>
-      <svg className="t3-shapes__stripes" viewBox="0 0 48 48" focusable="false">
-        <rect x="1" y="1" width="46" height="46" rx="6" />
-        <path d="M-4 20 20-4M-4 36 36-4M4 44 44 4M20 52 52 20" />
-      </svg>
-    </div>
-  )
-}
-
 /** Flat shapes standing on the banner's closing hairline; they rise one after another. */
 export function ShapeRow() {
   return (
@@ -109,6 +74,45 @@ export function EmptyShapes() {
       <rect className="t3-empty-shapes__sq t3-empty-shapes__sq--b" x="94" y="58" width="12" height="12" rx="3" />
       <circle className="t3-empty-shapes__ring" cx="56" cy="40" r="24" />
       <path className="t3-empty-shapes__handle" d="m73 57 18 18" />
+    </svg>
+  )
+}
+
+const TILES: Record<string, React.ReactNode> = {
+  arch: <path d="M14 100V50a36 36 0 0 1 72 0v50H66V50a16 16 0 0 0-32 0v50Z" />,
+  columns: <path d="M10 10h80v12H10zM18 30h12v50H18zM44 30h12v50H44zM70 30h12v50H70zM10 88h80v12H10z" />,
+  book: <path d="M47 84C36 72 22 68 6 68V20c16 0 32 5 41 17ZM53 84c11-12 25-16 41-16V20c-16 0-32 5-41 17Z" />,
+  globe: <path className="t3-mosaic__stroke" d="M50 12a38 38 0 1 0 0 76 38 38 0 1 0 0-76M50 12c-22 20-22 56 0 76M50 12c22 20 22 56 0 76M12 50h76" />,
+  quarter: <path d="M0 0a100 100 0 0 1 100 100H0Z" />,
+  quarterB: <path d="M100 0a100 100 0 0 0-100 100h100Z" />,
+  arcs: <path className="t3-mosaic__stroke" d="M0 14a86 86 0 0 1 86 86M0 40a60 60 0 0 1 60 60M0 66a34 34 0 0 1 34 34" />,
+  leaf: <path d="M0 0h50a50 50 0 0 1 50 50v50H50A50 50 0 0 1 0 50Z" />,
+  steps: <path d="M0 100V75h25V50h25V25h25V0h25v100Z" />,
+  solid: null,
+}
+
+// Shape and colouring (ground + figure) of each tile, eight across.
+const MOSAIC = [
+  'arch:a quarter:b columns:c book:d arcs:a leaf:c arch:b quarter:e',
+  'globe:c book:a steps:e arch:b quarter:c columns:a solid:d globe:b',
+  'quarterB:d columns:b leaf:a globe:c arch:d book:e steps:a arcs:c',
+].map((row) => row.split(' ').map((tile) => tile.split(':')))
+
+/** Tiles of arches, columns, books and globes. Three rows always fit; the right side is cut by the screen. */
+export function Mosaic() {
+  return (
+    <svg className="t3-mosaic" viewBox="0 0 2400 300" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false">
+      {MOSAIC.flatMap((row, y) =>
+        Array.from({ length: 24 }, (_, x) => {
+          const [shape, tone] = row[x % 8]
+          return (
+            <g key={`${x}-${y}`} className={`t3-mosaic__${tone}`} transform={`translate(${x * 100} ${y * 100})`}>
+              <rect width="100.5" height="100.5" />
+              {TILES[shape]}
+            </g>
+          )
+        }),
+      )}
     </svg>
   )
 }

@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Dialog from '../../shared/Dialog'
 import Icon from '../../shared/icons'
-import { StageShapes } from '../Decor'
 import type { GalleryImage } from './Gallery'
 
 const SLOTS: Record<number, string[]> = { 1: ['mid'], 2: ['mid', 'right'], 3: ['mid', 'left', 'right'] }
@@ -12,7 +11,7 @@ const SLOTS: Record<number, string[]> = { 1: ['mid'], 2: ['mid', 'right'], 3: ['
 /**
  * The hero's CMS images as white cards fanned like a hand of playing cards on
  * a brand panel (first image in the middle). As the panel scrolls up, the
- * closed deck rises and spreads into the fan. Geometric shapes fill the panel’s corners.
+ * closed deck rises and spreads into the fan.
  * Scroll progress is written to `--p` (0 → 1); the CSS does the motion.
  */
 export default function HeroStage({ images }: { images: GalleryImage[] }) {
@@ -53,7 +52,6 @@ export default function HeroStage({ images }: { images: GalleryImage[] }) {
   return (
     <div className="t3-wrap">
       <div ref={ref} className={`t3-stage t3-stage--n${shown.length}`}>
-        <StageShapes />
         <div className="t3-stage__fan">
           {shown.map((image, i) => (
             <button

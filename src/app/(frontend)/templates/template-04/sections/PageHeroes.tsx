@@ -4,8 +4,7 @@ import type { CmsDocument } from '../../shared/cms'
 import { latestFirst } from '../../shared/archive-utils'
 import { formatDate } from '../../shared/media'
 import { renderFlexBlock } from '../flex/FlexBlocks'
-import Gallery, { type GalleryImage } from './Gallery'
-import { Landscape } from '../Decor'
+import { Arcade, Campus } from '../Decor'
 import { Icon, RichText } from '../ui'
 import type { BlockOf } from '../types'
 
@@ -19,7 +18,7 @@ function Crumbs({ title }: { title: string }) {
   )
 }
 
-/** Inner-page banner on the cream band: breadcrumb and serif title, optional facts on the right, the drawn countryside along its foot. */
+/** Inner-page banner on the cream band: breadcrumb and serif title, optional facts on the right, an arcade along its foot. */
 export function PageHero({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
     <header className="t4-banner">
@@ -34,61 +33,37 @@ export function PageHero({ title, children }: { title: string; children?: React.
           </div>
         )}
       </div>
-      <Landscape />
+      <Arcade />
     </header>
   )
 }
 
 /**
  * A page whose first row opens with an h1: the row's heading and side blocks
- * as the banner, then the site's hero image full width, with the
- * row's data cards beside it.
+ * and data cards beside the drawn college front.
  */
-export function AboutHero({ row, title, image }: { row: BlockOf<'flexibleRow'>; title: string; image: GalleryImage | null }) {
+export function AboutHero({ row, title }: { row: BlockOf<'flexibleRow'>; title: string }) {
   const blocks = row.columns.flatMap((col) => col.blocks || [])
   const cards = blocks.filter((b) => b.blockType === 'flexDashboardMock')
   const copy = blocks.filter((b) => b.blockType !== 'flexDashboardMock')
   const [lead, ...side] = copy
 
   return (
-    <header className="t4-banner t4-banner--about">
-      <div className="t4-wrap">
-        <div className="t4-banner__grid">
-          <div data-t4-reveal>
-            <Crumbs title={title} />
-            {lead?.blockType === 'flexRichText' ? (
-              <RichText data={lead.content} demoteHeadings={false} className="t4-rich--display" />
-            ) : (
-              <h1 className="t4-h t4-h--display">{title}</h1>
-            )}
-          </div>
-          {side.length > 0 && (
-            <div data-t4-reveal className="t4-banner__aside">
-              {side.map((b, i) => (
-                <div key={b.id || i}>{renderFlexBlock(b, { alone: false, dark: false })}</div>
-              ))}
-            </div>
+    <header className="t4-hero__stage t4-hero__stage--inner">
+      <div className="t4-wrap t4-hero__grid">
+        <div className="t4-hero__copy">
+          <Crumbs title={title} />
+          {lead?.blockType === 'flexRichText' ? (
+            <RichText data={lead.content} demoteHeadings={false} className="t4-rich--display" />
+          ) : (
+            <h1 className="t4-h t4-h--display">{title}</h1>
           )}
+          {[...side, ...cards].map((b, i) => (
+            <React.Fragment key={b.id || i}>{renderFlexBlock(b, { alone: false, dark: false })}</React.Fragment>
+          ))}
         </div>
-
-        {(image || cards.length > 0) && (
-          <div className={`t4-banner__visual ${image && cards.length ? '' : 't4-banner__visual--solo'}`}>
-            {image && (
-              <div data-t4-reveal className="t4-banner__media">
-                <Gallery images={[image]} variant="hero" priority sizes="(min-width: 1024px) 64vw, 92vw" />
-              </div>
-            )}
-            {cards.length > 0 && (
-              <div className="t4-banner__cards">
-                {cards.map((b, i) => (
-                  <React.Fragment key={b.id || i}>{renderFlexBlock(b, { alone: false, dark: false })}</React.Fragment>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
+        <Campus />
       </div>
-      <Landscape />
     </header>
   )
 }

@@ -16,20 +16,15 @@ export default async function Contact(block: any) {
 
   return (
     <section className="ed-contact" style={{ backgroundColor: block.backgroundColor || undefined }}>
-      <div className="ed-container ed-contact__inner">
-        <div className="ed-contact__head">
-          <Reveal>
-            <RichText data={block.sectionHeading} />
-          </Reveal>
-          <Reveal delay={100}>
-            <RichText data={block.sectionDescription} className="ed-rich--lead" />
-          </Reveal>
-        </div>
+      <div className="ed-container">
+        <Reveal className="ed-head">
+          <RichText data={block.sectionHeading} />
+          <RichText data={block.sectionDescription} className="ed-rich--lead" />
+        </Reveal>
 
         {(hasItems || hasForm) && (
-          <Reveal delay={160} className="ed-contact__card-wrap">
+          <Reveal delay={80}>
             <div className={`ed-contact__card${hasItems && hasForm ? '' : ' ed-contact__card--single'}`}>
-              {/* Left: the contact details on a brand-coloured panel. */}
               {hasItems && (
                 <div className="ed-contact__panel">
                   <ul className="ed-contact__list">
@@ -37,9 +32,7 @@ export default async function Contact(block: any) {
                       const href = contactHref(item.icon, item.value)
                       return (
                         <li key={item.id || i} className="ed-contact__item">
-                          <span className="ed-contact__icon">
-                            <Icon name={item.icon} size={20} color={item.iconColor} />
-                          </span>
+                          <Icon name={item.icon} size={24} />
                           <div>
                             <h3>{item.label}</h3>
                             <p>{href ? <a href={href}>{item.value}</a> : item.value}</p>
@@ -48,12 +41,9 @@ export default async function Contact(block: any) {
                       )
                     })}
                   </ul>
-                  <span className="ed-contact__orb ed-contact__orb--lg" aria-hidden="true" />
-                  <span className="ed-contact__orb ed-contact__orb--sm" aria-hidden="true" />
                 </div>
               )}
 
-              {/* Right: the form. */}
               {hasForm && (
                 <div className="ed-contact__form">
                   <ContactForm
