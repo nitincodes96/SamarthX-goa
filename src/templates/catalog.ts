@@ -5,6 +5,7 @@ export const TEMPLATES = [
   { label: 'Template: Hearth', value: 'template-04' },
   { label: 'Template: Nexora', value: 'template-05' },
   { label: 'Template: Lumina', value: 'template-06' },
+  { label: 'Template: EduVance', value: 'template-07' },
 ] as const
 
 export type TemplateSlug = (typeof TEMPLATES)[number]['value']

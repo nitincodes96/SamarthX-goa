@@ -5118,12 +5118,19 @@ export interface TemplateSetting {
    * Super Admin only. The templates this department’s Admin may switch between. The active template must stay ticked.
    */
   allowedTemplates?:
-    | ('template-01' | 'template-02' | 'template-03' | 'template-04' | 'template-05' | 'template-06')[]
+    | ('template-01' | 'template-02' | 'template-03' | 'template-04' | 'template-05' | 'template-06' | 'template-07')[]
     | null;
   /**
    * The design the website uses now. While switching is on, only the allowed templates are listed; while it is off, only the Super Admin can change it.
    */
-  activeTemplate: 'template-01' | 'template-02' | 'template-03' | 'template-04' | 'template-05' | 'template-06';
+  activeTemplate:
+    | 'template-01'
+    | 'template-02'
+    | 'template-03'
+    | 'template-04'
+    | 'template-05'
+    | 'template-06'
+    | 'template-07';
   template01?: {
     /**
      * Leave empty to use the built-in campus illustration. To replace it, upload an .svg file; other image formats are not accepted.
