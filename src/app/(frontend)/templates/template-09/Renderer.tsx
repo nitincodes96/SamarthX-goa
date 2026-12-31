@@ -2,7 +2,7 @@ import React from 'react'
 import BlockRenderer from '../../components/BlockRenderer'
 import { documentsOf, getPublishedPage } from '../shared/cms'
 import { getArticles } from '../shared/articles'
-import { getMedia, type MediaInfo } from '../shared/media'
+import { getMedia, ratioOf, type MediaInfo } from '../shared/media'
 import { richTextToPlain } from '../shared/RichText'
 import HomeHero, { heroImages, supportsHomeHero } from './sections/HomeHero'
 import StatsBand, { isHighlights, statsItems } from './sections/StatsBand'
@@ -13,7 +13,7 @@ import CircularsPreview from './sections/CircularsPreview'
 import Contact, { supportsContact } from './sections/Contact'
 import Archive from './sections/Archive'
 import Showcase, { type Shot } from './sections/Showcase'
-import { AboutHero, ArchiveHero, PageHero } from './sections/PageHeroes'
+import { AboutHero, PageHero } from './sections/PageHeroes'
 import FlexSection, { isFlexHero, supportsFlexRow, toneOf } from './flex/FlexSection'
 import type { StageImage } from './sections/HeroStage'
 import { fonts } from './font'
@@ -33,15 +33,22 @@ function siteHeroImage(home: PageBlock[]): StageImage | null {
   return images[1] || images[0] || null
 }
 
-/** A photo for the colour bands: from the older stories on the home page, so it does not repeat the lead ones. */
-async function bandPhoto(blocks: PageBlock[]): Promise<MediaInfo | null> {
+/**
+ * Photos for the home hero and the colour bands, from the stories on the home page.
+ * The band takes the oldest one so it does not repeat the lead stories; the hero
+ * takes a different, landscape one.
+ */
+async function sitePhotos(blocks: PageBlock[]): Promise<{ hero: MediaInfo | null; band: MediaInfo | null }> {
   for (const block of blocks) {
     if (block.blockType !== 'blogPosts' && block.blockType !== 'newsUpdates') continue
     const articles = await getArticles(block.blockType === 'blogPosts' ? 'blogs' : 'news', block)
     const photos = articles.map((a) => getMedia(a.image, a.title)).filter((m): m is MediaInfo => Boolean(m))
-    if (photos.length) return photos[photos.length - 1]
+    if (!photos.length) continue
+    const band = photos[photos.length - 1]
+    const others = photos.filter((m) => m.url !== band.url)
+    return { hero: others.find((m) => ratioOf(m) > 1.2) || others[0] || band, band }
   }
-  return null
+  return { hero: null, band: null }
 }
 
 /**
@@ -51,7 +58,7 @@ async function bandPhoto(blocks: PageBlock[]): Promise<MediaInfo | null> {
  *
  * Composition rules (presentation only, content is untouched):
  * - inner pages open with a hero: an About-style hero when the first row starts
- *   with an h1, a photo band with figures when the page holds documents, else a title;
+ *   with an h1, else a title over a photo;
  * - document pages lead with their documents, since that is what visitors seek;
  * - a highlights bar right after the home hero closes the hero;
  * - the home page gets a "Latest circulars" band after its news.
@@ -59,11 +66,12 @@ async function bandPhoto(blocks: PageBlock[]): Promise<MediaInfo | null> {
 export default async function Template09Page({ blocks, title }: RendererProps) {
   const isHome = !title
   const all = blocks || []
-  const documents = all.flatMap((b) => (b.blockType === 'documentList' ? documentsOf(b) : []))
 
   const home = isHome ? all : (await getPublishedPage('home'))?.layout || []
   // Blog photos first: news pictures more often carry text.
-  const photo = await bandPhoto([...home].sort((a, b) => Number(b.blockType === 'blogPosts') - Number(a.blockType === 'blogPosts')))
+  const { hero: heroPhoto, band: photo } = await sitePhotos(
+    [...home].sort((a, b) => Number(b.blockType === 'blogPosts') - Number(a.blockType === 'blogPosts')),
+  )
 
   let rest = all
   let hero: React.ReactNode = null
@@ -72,11 +80,12 @@ export default async function Template09Page({ blocks, title }: RendererProps) {
     if (first?.blockType === 'flexibleRow' && isFlexHero(first)) {
       hero = <AboutHero row={first} title={title} image={siteHeroImage(home)} />
       rest = all.slice(1)
-    } else if (all.some((b) => b.blockType === 'documentList')) {
-      hero = <ArchiveHero title={title} documents={documents} photo={photo} />
-      rest = [...all.filter((b) => b.blockType === 'documentList'), ...all.filter((b) => b.blockType !== 'documentList')]
     } else {
       hero = <PageHero title={title} photo={photo} />
+      rest = [
+        ...all.filter((b) => b.blockType === 'documentList'),
+        ...all.filter((b) => b.blockType !== 'documentList'),
+      ]
     }
   }
 
@@ -94,12 +103,12 @@ export default async function Template09Page({ blocks, title }: RendererProps) {
         const next = rest[i + 1]
         const highlights = next?.blockType === 'statsBar' && isHighlights(next) ? statsItems(next) : []
         if (highlights.length) merged.add(i + 1)
-        return <HomeHero key={key} {...block} highlights={highlights} />
+        return <HomeHero key={key} {...block} highlights={highlights} photo={heroPhoto} />
       }
       case 'statsBar':
         return <StatsBand key={key} {...block} />
       case 'statistics':
-        return <Figures key={key} {...block} photo={photo} />
+        return <Figures key={key} {...block} />
       case 'newsUpdates':
         return (
           <React.Fragment key={key}>

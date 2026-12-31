@@ -1,18 +1,18 @@
 import React from 'react'
 import Odometer from '../motion/Odometer'
 import Reveal from '../motion/Reveal'
-import type { MediaInfo } from '../../shared/media'
 import { Icon, SectionTitle } from '../ui'
-import PhotoBand from './PhotoBand'
+import SchoolScape from './SchoolScape'
 import type { BlockOf } from '../types'
 
-/** Figures over a photo in the brand colour. */
-export default function Figures({ photo, ...block }: BlockOf<'statistics'> & { photo?: MediaInfo | null }) {
+/** Figures on the brand colour, above a drawn school landscape. */
+export default function Figures(block: BlockOf<'statistics'>) {
   const stats = (block.stats || []).filter((s) => s.label || s.numericValue != null)
   if (!stats.length) return null
 
   return (
-    <PhotoBand photo={photo} className="t9-section">
+    <section className="t9-ink t9-section t9-impact">
+      <SchoolScape />
       <div className="t9-wrap">
         <SectionTitle heading={block.sectionHeading} description={block.sectionDescription} />
         <Reveal as="ul" stagger className={`t9-figures t9-cols--${Math.min(stats.length, 4)}`}>
@@ -34,6 +34,6 @@ export default function Figures({ photo, ...block }: BlockOf<'statistics'> & { p
           ))}
         </Reveal>
       </div>
-    </PhotoBand>
+    </section>
   )
 }

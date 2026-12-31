@@ -31,3 +31,42 @@ export function Steps({ className = '' }: { className?: string }) {
     </ScrollVar>
   )
 }
+
+const EDGE = [
+  'XXX.X...',
+  'XXXX....',
+  'XX.X.X..',
+  'XXXXX...',
+  'XXX...X.',
+  'XXXX.X..',
+  'XX.X....',
+  'XXXXX.X.',
+  'XXX.X...',
+  'XXXX....',
+  'XX.XX.X.',
+  'XXXX.X..',
+  'XXXXX...',
+  'XXXX.X.X',
+]
+
+/** The left edge of the hero photo, breaking up into squares of the band's colour. */
+export function PixelEdge() {
+  return (
+    <svg className="t9-pixels" viewBox={`0 0 ${EDGE[0].length} ${EDGE.length}`} focusable="false">
+      {EDGE.flatMap((row, y) =>
+        [...row].map((cell, x) =>
+          cell === 'X' ? (
+            <rect
+              key={`${x}-${y}`}
+              x={x - 0.01}
+              y={y - 0.01}
+              width={1.02}
+              height={1.02}
+              style={{ '--d': `${x * 90 + ((y * 5) % 7) * 45}ms` } as React.CSSProperties}
+            />
+          ) : null,
+        ),
+      )}
+    </svg>
+  )
+}
