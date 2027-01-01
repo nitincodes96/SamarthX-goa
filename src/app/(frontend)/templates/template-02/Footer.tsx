@@ -1,6 +1,6 @@
 import React from 'react'
 import Icon from '../shared/icons'
-import { FooterLink, FooterLogos, footerContent, type FooterProps } from '../shared/footer'
+import { FooterLink, FooterLogos, FooterStatus, footerContent, type FooterProps } from '../shared/footer'
 import { poppins } from './font'
 
 /** Brand panel: logos, address and pill links beside ruled link lists. */
@@ -58,6 +58,7 @@ export default function Footer(props: FooterProps) {
       <div className="t2-wrap">
         <div className="t2-footer__legal">
           <p>{copyright}</p>
+          <FooterStatus label={props.data.lastUpdated?.label} date={props.lastUpdated} />
           {meta.map((line) => (
             <p key={line}>{line}</p>
           ))}

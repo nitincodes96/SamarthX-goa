@@ -1,6 +1,6 @@
 import React from 'react'
 import Icon from '../shared/icons'
-import { FooterLink, FooterLogos, footerContent, type FooterProps } from '../shared/footer'
+import { FooterLink, FooterLogos, FooterStatus, footerContent, type FooterProps } from '../shared/footer'
 import { Tracery } from './Decor'
 import { fonts } from './font'
 import ScrollVar from './motion/ScrollVar'
@@ -70,6 +70,7 @@ export default function Footer(props: FooterProps) {
       <div className="t8-footer__legal">
         <div className="t8-wrap">
           <p>{copyright}</p>
+          <FooterStatus label={props.data.lastUpdated?.label} date={props.lastUpdated} />
           {meta.map((line) => (
             <p key={line}>{line}</p>
           ))}

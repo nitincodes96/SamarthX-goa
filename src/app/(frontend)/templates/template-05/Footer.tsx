@@ -1,6 +1,6 @@
 import React from 'react'
 import Icon from '../shared/icons'
-import { FooterLink, FooterLogos, footerContent, type FooterProps } from '../shared/footer'
+import { FooterLink, FooterLogos, FooterStatus, footerContent, type FooterProps } from '../shared/footer'
 import { inter } from './font'
 
 const TRACES = [
@@ -103,6 +103,7 @@ export default function Footer(props: FooterProps) {
       <div className="t5-footer__bar">
         <div className="t5-wrap t5-footer__legal">
           <p>{copyright}</p>
+          <FooterStatus label={props.data.lastUpdated?.label} date={props.lastUpdated} />
           {meta.map((line) => (
             <p key={line}>{line}</p>
           ))}

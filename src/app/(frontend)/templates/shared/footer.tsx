@@ -1,5 +1,6 @@
 import React from 'react'
 import Image from 'next/image'
+import { ExternalLink } from 'lucide-react'
 import type { Footer as FooterData, SiteSetting } from '@/payload-types'
 import { formatDate, getMedia, isRasterImage, type MediaInfo } from './media'
 
@@ -14,6 +15,8 @@ const SOCIAL_LABELS: Record<string, string> = {
 export interface FooterProps {
   data: FooterData
   siteSettings: SiteSetting | null
+  /** When the website last changed (ISO date). */
+  lastUpdated?: string
 }
 
 /** The CMS footer, cleaned up for the templates: empty lines, columns and links dropped, labels resolved. */
@@ -21,7 +24,7 @@ export function footerContent({ data, siteSettings }: FooterProps) {
   const siteName = siteSettings?.siteName?.trim() || 'SamarthX'
   const { address, email, phone } = data.contactInfo || {}
   const [org, ...lines] = (address || '').split('\n').map((line) => line.trim()).filter(Boolean)
-  const { lastUpdated, visitorCount } = data
+  const { visitorCount } = data
 
   return {
     siteName,
@@ -49,12 +52,28 @@ export function footerContent({ data, siteSettings }: FooterProps) {
       .filter((col) => col.links.length > 0),
     copyright: data.copyrightText || `© ${new Date().getFullYear()} ${siteName}. All rights reserved.`,
     meta: [
-      lastUpdated?.enabled &&
-        `${lastUpdated.label || 'Last Updated'}: ${formatDate(lastUpdated.date || new Date().toISOString())}`,
       visitorCount?.enabled &&
         `${visitorCount.label || 'Total Visitors'}: ${(visitorCount.count || 0).toLocaleString('en-IN')}`,
     ].filter((line): line is string => Boolean(line)),
   }
+}
+
+/** Last-updated date and National Portal link, on the copyright line of every footer. */
+export function FooterStatus({ label, date }: { label?: string | null; date?: string }) {
+  return (
+    <>
+      {date && (
+        <p>
+          {label?.trim() || 'Last Updated'}: <time dateTime={date}>{formatDate(date)}</time>
+        </p>
+      )}
+      <a className="footer-portal" href="https://www.india.gov.in/" target="_blank" rel="noopener noreferrer">
+        National Portal of India
+        <ExternalLink size={14} aria-hidden="true" />
+        <span className="sr-only">opens in a new window</span>
+      </a>
+    </>
+  )
 }
 
 export type FooterContent = ReturnType<typeof footerContent>

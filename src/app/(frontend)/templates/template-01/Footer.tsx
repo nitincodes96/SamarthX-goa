@@ -1,6 +1,7 @@
 import React from 'react'
 import Image from 'next/image'
 import Icon from './icons'
+import { FooterStatus } from '../shared/footer'
 
 interface FooterData {
   columns?:
@@ -20,9 +21,7 @@ interface FooterData {
   copyrightText?: string | null
   showSocialLinks?: boolean | null
   lastUpdated?: {
-    enabled?: boolean | null
     label?: string | null
-    date?: string | null
   } | null
   visitorCount?: {
     enabled?: boolean | null
@@ -53,6 +52,7 @@ interface SiteSettingsData {
 interface FooterProps {
   data: FooterData
   siteSettings: SiteSettingsData
+  lastUpdated?: string
 }
 
 const socialLabels: Record<string, string> = {
@@ -63,22 +63,10 @@ const socialLabels: Record<string, string> = {
   linkedin: 'LinkedIn',
 }
 
-function formatDate(dateStr: string): string {
-  try {
-    return new Date(dateStr).toLocaleDateString('en-IN', {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-    })
-  } catch {
-    return dateStr
-  }
-}
-
 /** Long link lists flow into two columns. */
 const LONG_LIST = 4
 
-export default function Footer({ data, siteSettings }: FooterProps) {
+export default function Footer({ data, siteSettings, lastUpdated }: FooterProps) {
   const logos = [data.logos?.leftLogo, data.logos?.rightLogo].filter((logo) => logo?.url)
   const { address, email, phone } = data.contactInfo || {}
   const socials = data.showSocialLinks ? siteSettings?.socialLinks || [] : []
@@ -188,12 +176,7 @@ export default function Footer({ data, siteSettings }: FooterProps) {
           <p>
             {data.copyrightText || `© ${new Date().getFullYear()} SamarthX. All rights reserved.`}
           </p>
-          {data.lastUpdated?.enabled && (
-            <p>
-              {data.lastUpdated.label || 'Last Updated'}:{' '}
-              {formatDate(data.lastUpdated.date || new Date().toISOString())}
-            </p>
-          )}
+          <FooterStatus label={data.lastUpdated?.label} date={lastUpdated} />
           {data.visitorCount?.enabled && (
             <p>
               {data.visitorCount.label || 'Total Visitors'}:{' '}

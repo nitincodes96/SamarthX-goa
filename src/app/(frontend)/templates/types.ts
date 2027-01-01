@@ -10,8 +10,8 @@ export interface SiteTemplate {
   label: string
   /** Site header. Receives the `header` global. */
   Header: React.ComponentType<{ data: any }>
-  /** Site footer. Receives the `footer` and `site-settings` globals. */
-  Footer: React.ComponentType<{ data: any; siteSettings: any }>
+  /** Site footer. Receives the `footer` and `site-settings` globals. Must show `FooterStatus` on its copyright line. */
+  Footer: React.ComponentType<{ data: any; siteSettings: any; lastUpdated?: string }>
   /** Renders a page's layout blocks. Inner pages pass their title; the home page does not. */
   Page: React.ComponentType<{ blocks: any[]; title?: string }>
   /**

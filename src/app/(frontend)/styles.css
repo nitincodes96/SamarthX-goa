@@ -251,6 +251,24 @@ body {
   margin-right: auto;
 }
 
+a.footer-portal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+a.footer-portal:hover {
+  text-decoration-thickness: 2px;
+}
+
+.footer-portal svg {
+  flex: none;
+}
+
 .cms-page-shell {
   background: var(--bg-muted);
   min-height: 100%;

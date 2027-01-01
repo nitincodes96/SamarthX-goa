@@ -7,6 +7,7 @@ import { getPayload } from '@/lib/payload'
 // registry) must come after them so it wins ties, as editorial.css did.
 import './styles.css'
 import { getActiveTemplate } from './templates/registry'
+import { getLastUpdated } from '@/lib/lastUpdated'
 
 export const dynamic = 'force-dynamic'
 
@@ -58,6 +59,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
   const headerData = await payload.findGlobal({ slug: 'header' as any, depth: 2 })
   const footerData = await payload.findGlobal({ slug: 'footer' as any })
   const siteSettings = await payload.findGlobal({ slug: 'site-settings' as any })
+  const lastUpdated = await getLastUpdated(payload)
   const { slug: template, Header, Footer } = await getActiveTemplate()
 
   const primaryColor = siteSettings?.themeColors?.primaryColor || '#1E40AF'
@@ -83,7 +85,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
       <body className="flex flex-col min-h-screen" style={themeStyle} data-template={template}>
         <Header data={headerData} />
         <main className="site-main flex-1">{children}</main>
-        <Footer data={footerData} siteSettings={siteSettings} />
+        <Footer data={footerData} siteSettings={siteSettings} lastUpdated={lastUpdated} />
       </body>
     </html>
   )

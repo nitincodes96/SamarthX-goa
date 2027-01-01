@@ -5078,14 +5078,11 @@ export interface Footer {
    */
   showSocialLinks?: boolean | null;
   lastUpdated?: {
-    /**
-     * Show "Last Updated" date in the footer
-     */
     enabled?: boolean | null;
-    label?: string | null;
     /**
-     * Leave blank to auto-display current date
+     * e.g. "Last Updated" or "Last Reviewed". The date itself updates on every change.
      */
+    label?: string | null;
     date?: string | null;
   };
   visitorCount?: {

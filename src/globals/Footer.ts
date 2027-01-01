@@ -132,23 +132,19 @@ export const Footer: GlobalConfig = {
           name: 'enabled',
           type: 'checkbox',
           defaultValue: true,
-          admin: { description: 'Show "Last Updated" date in the footer' },
+          // The date is mandatory and recorded automatically (lib/lastUpdated.ts).
+          admin: { hidden: true },
         },
         {
           name: 'label',
           type: 'text',
           defaultValue: 'Last Updated',
-          admin: {
-            condition: (_, siblingData) => siblingData?.enabled,
-          },
+          admin: { description: 'e.g. "Last Updated" or "Last Reviewed". The date itself updates on every change.' },
         },
         {
           name: 'date',
           type: 'date',
-          admin: {
-            condition: (_, siblingData) => siblingData?.enabled,
-            description: 'Leave blank to auto-display current date',
-          },
+          admin: { hidden: true },
         },
       ],
     },

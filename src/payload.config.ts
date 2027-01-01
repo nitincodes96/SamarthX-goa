@@ -25,6 +25,7 @@ import { Header } from './globals/Header'
 import { Footer } from './globals/Footer'
 import { TemplateSettings } from './globals/TemplateSettings'
 import { editorAccess, schoolAdminAccess } from './access/roles'
+import { lastUpdatedPlugin } from './lib/lastUpdated'
 
 // The form builder only offers a placeholder on select fields. Add one, as a
 // full-width row above "Required", to the other fields that can show it.
@@ -231,5 +232,7 @@ export default buildConfig({
         },
       },
     }),
+    // Last, so it also covers the collections the plugins above add.
+    lastUpdatedPlugin,
   ],
 })
