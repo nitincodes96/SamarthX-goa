@@ -1,9 +1,9 @@
 export const TEMPLATES = [
-  { label: 'Template: Editorial', value: 'template-01' },
-  { label: 'Template: Institutional', value: 'template-02' },
+  { label: 'Template: Minimal', value: 'template-01' },
+  { label: 'Template: Classic', value: 'template-02' },
   { label: 'Template: Modern', value: 'template-03' },
-  { label: 'Template: Hearth', value: 'template-04' },
-  { label: 'Template: Nexora', value: 'template-05' },
+  { label: 'Template: Vintage', value: 'template-04' },
+  { label: 'Template: Soft', value: 'template-05' },
   { label: 'Template: Lumina', value: 'template-06' },
   { label: 'Template: EduVance', value: 'template-07' },
   { label: 'Template: Heritage', value: 'template-08' },

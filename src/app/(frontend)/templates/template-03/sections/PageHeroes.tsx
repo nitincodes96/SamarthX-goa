@@ -1,11 +1,8 @@
 import React from 'react'
 import Link from 'next/link'
-import type { CmsDocument } from '../../shared/cms'
-import { latestFirst } from '../../shared/archive-utils'
-import { formatDate } from '../../shared/media'
-import { renderFlexBlock } from '../flex/FlexBlocks'
+import { FlexDataChips, renderFlexBlock } from '../flex/FlexBlocks'
 import Gallery, { type GalleryImage } from './Gallery'
-import { ShapeRow } from '../Decor'
+import { CampusTiles, ShapeRow } from '../Decor'
 import { Icon, RichText } from '../ui'
 import type { BlockOf } from '../types'
 
@@ -19,24 +16,22 @@ function Crumbs({ title }: { title: string }) {
   )
 }
 
-/** Inner-page banner: breadcrumb and display title, optional facts on the right, closed by a hairline with shapes standing on it. */
-export function PageHero({ title, children }: { title: string; children?: React.ReactNode }) {
+/** Inner-page banner: breadcrumb and display title, closed by a hairline with shapes, or the given art, standing on it. */
+export function PageHero({ title, art }: { title: string; art?: React.ReactNode }) {
   return (
     <header className="t3-banner">
-      <div className="t3-wrap t3-banner__grid">
+      <div className={`t3-wrap t3-banner__grid ${art ? 't3-banner__grid--art' : ''}`}>
         <div data-t3-reveal>
           <Crumbs title={title} />
           <h1 className="t3-h t3-h--display">{title}</h1>
         </div>
-        {children && (
-          <div data-t3-reveal className="t3-banner__aside">
-            {children}
-          </div>
-        )}
+        {art}
       </div>
-      <div className="t3-wrap">
-        <ShapeRow />
-      </div>
+      {!art && (
+        <div className="t3-wrap">
+          <ShapeRow />
+        </div>
+      )}
     </header>
   )
 }
@@ -83,7 +78,9 @@ export function AboutHero({ row, title, image }: { row: BlockOf<'flexibleRow'>; 
             {cards.length > 0 && (
               <div className="t3-banner__cards">
                 {cards.map((b, i) => (
-                  <React.Fragment key={b.id || i}>{renderFlexBlock(b, { alone: false, dark: false })}</React.Fragment>
+                  <React.Fragment key={b.id || i}>{b.blockType === 'flexDashboardMock' && (
+                      <FlexDataChips block={b} dark={false} art={image && i === cards.length - 1 && <CampusTiles />} />
+                    )}</React.Fragment>
                 ))}
               </div>
             )}
@@ -92,27 +89,5 @@ export function AboutHero({ row, title, image }: { row: BlockOf<'flexibleRow'>; 
         <ShapeRow />
       </div>
     </header>
-  )
-}
-
-export function ArchiveHero({ title, documents }: { title: string; documents: CmsDocument[] }) {
-  const latest = latestFirst(documents).find((d) => d.file?.uploadedAt)?.file?.uploadedAt
-  return (
-    <PageHero title={title}>
-      <dl className="t3-facts">
-        <div>
-          <dt>Documents</dt>
-          <dd>{documents.length}</dd>
-        </div>
-        {latest && (
-          <div>
-            <dt>Last updated</dt>
-            <dd>
-              <time dateTime={latest}>{formatDate(latest, 'long')}</time>
-            </dd>
-          </div>
-        )}
-      </dl>
-    </PageHero>
   )
 }

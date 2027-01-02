@@ -9,7 +9,7 @@ import CircularsPreview from './sections/CircularsPreview'
 import Contact, { supportsContact } from './sections/Contact'
 import Archive from './sections/Archive'
 import Gallery, { type GalleryImage } from './sections/Gallery'
-import { AboutHero, ArchiveHero, PageHero } from './sections/PageHeroes'
+import { AboutHero, PageHero } from './sections/PageHeroes'
 import FlexSection, { isFlexHero, supportsFlexRow, toneOf } from './flex/FlexSection'
 import { SectionHead } from './ui'
 import { fonts } from './font'
@@ -22,7 +22,6 @@ import type { PageBlock } from './types'
 export default async function Template04Page({ blocks, title }: { blocks: PageBlock[]; title?: string }) {
   const isHome = !title
   const all = blocks || []
-  const documents = all.flatMap((b) => (b.blockType === 'documentList' ? documentsOf(b) : []))
 
   let rest = all
   let hero: React.ReactNode = null
@@ -32,7 +31,7 @@ export default async function Template04Page({ blocks, title }: { blocks: PageBl
       hero = <AboutHero row={first} title={title} />
       rest = all.slice(1)
     } else if (all.some((b) => b.blockType === 'documentList')) {
-      hero = <ArchiveHero title={title} documents={documents} />
+      hero = <PageHero title={title} />
       rest = [...all.filter((b) => b.blockType === 'documentList'), ...all.filter((b) => b.blockType !== 'documentList')]
     } else {
       hero = <PageHero title={title} />

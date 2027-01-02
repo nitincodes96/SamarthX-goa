@@ -12,7 +12,8 @@ import CircularsPreview from './sections/CircularsPreview'
 import Contact, { supportsContact } from './sections/Contact'
 import Archive from './sections/Archive'
 import Showcase, { type Shot } from './sections/Showcase'
-import { AboutHero, ArchiveHero, PageHero } from './sections/PageHeroes'
+import { AboutHero, PageHero } from './sections/PageHeroes'
+import CircularArt from './sections/CircularArt'
 import FlexSection, { isFlexHero, supportsFlexRow, toneOf } from './flex/FlexSection'
 import type { StageImage } from './sections/HeroDeck'
 import type { PageBlock } from './types'
@@ -39,7 +40,7 @@ async function siteHeroImage(): Promise<StageImage | null> {
  *
  * Composition rules (presentation only, content is untouched):
  * - inner pages open with a hero: an About-style hero when the first row starts
- *   with an h1, a title band with figures when the page holds documents, else a title;
+ *   with an h1, else a title;
  * - document pages lead with their documents, since that is what visitors seek;
  * - a highlights bar right after the home hero joins the hero's screen;
  * - the home page gets a "Latest circulars" band after its news.
@@ -47,7 +48,6 @@ async function siteHeroImage(): Promise<StageImage | null> {
 export default async function Template06Page({ blocks, title }: RendererProps) {
   const isHome = !title
   const all = blocks || []
-  const documents = all.flatMap((b) => (b.blockType === 'documentList' ? documentsOf(b) : []))
 
   let rest = all
   let hero: React.ReactNode = null
@@ -57,7 +57,7 @@ export default async function Template06Page({ blocks, title }: RendererProps) {
       hero = <AboutHero row={first} title={title} image={await siteHeroImage()} />
       rest = all.slice(1)
     } else if (all.some((b) => b.blockType === 'documentList')) {
-      hero = <ArchiveHero title={title} documents={documents} />
+      hero = <PageHero title={title} art={<CircularArt />} />
       rest = [...all.filter((b) => b.blockType === 'documentList'), ...all.filter((b) => b.blockType !== 'documentList')]
     } else {
       hero = <PageHero title={title} />

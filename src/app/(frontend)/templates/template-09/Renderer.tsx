@@ -14,6 +14,7 @@ import Contact, { supportsContact } from './sections/Contact'
 import Archive from './sections/Archive'
 import Showcase, { type Shot } from './sections/Showcase'
 import { AboutHero, PageHero } from './sections/PageHeroes'
+import CircularArt from './sections/CircularArt'
 import FlexSection, { isFlexHero, supportsFlexRow, toneOf } from './flex/FlexSection'
 import type { StageImage } from './sections/HeroStage'
 import { fonts } from './font'
@@ -58,7 +59,7 @@ async function sitePhotos(blocks: PageBlock[]): Promise<{ hero: MediaInfo | null
  *
  * Composition rules (presentation only, content is untouched):
  * - inner pages open with a hero: an About-style hero when the first row starts
- *   with an h1, else a title over a photo;
+ *   with an h1, else a title over a photo (beside drawn circulars on document pages);
  * - document pages lead with their documents, since that is what visitors seek;
  * - a highlights bar right after the home hero closes the hero;
  * - the home page gets a "Latest circulars" band after its news.
@@ -81,7 +82,8 @@ export default async function Template09Page({ blocks, title }: RendererProps) {
       hero = <AboutHero row={first} title={title} image={siteHeroImage(home)} />
       rest = all.slice(1)
     } else {
-      hero = <PageHero title={title} photo={photo} />
+      const hasDocuments = all.some((b) => b.blockType === 'documentList')
+      hero = hasDocuments ? <PageHero title={title} art={<CircularArt />} /> : <PageHero title={title} photo={photo} />
       rest = [
         ...all.filter((b) => b.blockType === 'documentList'),
         ...all.filter((b) => b.blockType !== 'documentList'),
@@ -151,7 +153,7 @@ export default async function Template09Page({ blocks, title }: RendererProps) {
         if (!supportsFlexRow(block)) return fallback
         const tone = toneOf(block, lightRows)
         if (tone === 'paper' || tone === 'mist') lightRows++
-        return <FlexSection key={key} {...block} tone={tone} photo={photo} />
+        return <FlexSection key={key} {...block} tone={tone} />
       }
       default:
         return fallback

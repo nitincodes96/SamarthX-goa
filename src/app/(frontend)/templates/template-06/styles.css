@@ -1711,24 +1711,6 @@ html.lenis body {
   text-underline-offset: 3px;
 }
 
-:where([data-template="template-06"]) .t6-facts {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  gap: clamp(1.5rem, 3vw, 3rem);
-}
-
-:where([data-template="template-06"]) .t6-facts dt {
-  font-size: 1rem;
-}
-
-:where([data-template="template-06"]) .t6-facts dd {
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.15;
-  white-space: nowrap;
-}
-
 :where([data-template="template-06"]) .t6-note {
   max-width: 19rem;
   padding: 1rem 1.25rem;
@@ -2766,10 +2748,6 @@ html.lenis body {
     width: 30rem;
   }
 
-  :where([data-template="template-06"]) .t6-facts {
-    justify-content: flex-start;
-  }
-
   :where([data-template="template-06"]) .t6-banner__chips {
     position: relative;
     right: auto;
@@ -2803,5 +2781,71 @@ html.lenis body {
 
   :where([data-template="template-06"]) :is(.t6-btn, .t6-notices__list a > svg, .t6-menu__panel) {
     transition: none;
+  }
+}
+
+/* ── Circulars banner art ───────────────────────────────── */
+:where([data-template="template-06"]) .t6-banner__grid--art {
+  grid-template-columns: minmax(0, 1fr) min(34rem, 50%);
+  align-items: center;
+}
+
+:where([data-template="template-06"]) .t6-banner:has(.t6-banner__art) {
+  padding-block: calc(var(--t6-header) + clamp(1.5rem, 3vw, 2.5rem)) clamp(1.5rem, 3vw, 2.5rem);
+}
+
+:where([data-template="template-06"]) .t6-art {
+  display: block;
+  width: 100%;
+}
+
+:where([data-template="template-06"]) .t6-art .is-primary {
+  fill: var(--t6-primary);
+}
+
+:where([data-template="template-06"]) .t6-art .is-accent {
+  fill: var(--t6-accent);
+}
+
+:where([data-template="template-06"]) .t6-art .is-paper {
+  fill: var(--t6-paper);
+}
+
+:where([data-template="template-06"]) .t6-art .is-mint {
+  fill: var(--t6-mint);
+}
+
+:where([data-template="template-06"]) .t6-art .is-cream {
+  fill: var(--t6-cream);
+}
+
+:where([data-template="template-06"]) .t6-art .is-warm {
+  fill: var(--t6-warm);
+}
+
+:where([data-template="template-06"]) .t6-art .is-lav {
+  fill: var(--t6-lav);
+}
+
+:where([data-template="template-06"]) .t6-art .is-line {
+  fill: var(--t6-line);
+}
+
+@media (min-width: 900px) {
+  :where([data-template="template-06"]) .t6-archive__grid--solo .t6-featured {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+}
+
+@media (max-width: 719px) {
+  :where([data-template="template-06"]) .t6-banner__art {
+    display: none;
+  }
+
+  :where([data-template="template-06"]) .t6-banner__grid--art {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

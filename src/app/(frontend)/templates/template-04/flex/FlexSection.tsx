@@ -22,12 +22,21 @@ export const isFlexHero = (block: FlexRow | undefined): block is FlexRow => {
 const isStatusOnly = (blocks: FlexBlock[]) =>
   blocks.length > 0 && blocks.every((b) => b.blockType === 'flexDashboardMock' && b.layoutVariant === 'syncStatusPanel')
 
-/** A column holding only a sync-status line joins the last column instead of standing empty. */
+/**
+ * A column holding only a sync-status line joins the last column instead of standing empty.
+ * If one column is left, its first block and the rest become two columns.
+ */
 function foldColumns(columns: FlexColumn[]): FlexColumn[] {
   const status = columns.filter((c) => isStatusOnly(c.blocks || [])).flatMap((c) => c.blocks || [])
   const kept = columns.filter((c) => !isStatusOnly(c.blocks || []))
   if (!status.length || !kept.length) return columns
-  return kept.map((c, i) => (i === kept.length - 1 ? { ...c, blocks: [...(c.blocks || []), ...status] } : c))
+  const folded = kept.map((c, i) => (i === kept.length - 1 ? { ...c, blocks: [...(c.blocks || []), ...status] } : c))
+  const [first, ...rest] = folded[0].blocks || []
+  if (folded.length > 1 || !first || !rest.length) return folded
+  return [
+    { ...folded[0], width: null, blocks: [first] },
+    { ...folded[0], id: `${folded[0].id || 'col'}-rest`, width: null, blocks: rest },
+  ]
 }
 
 function columnTemplate(columns: FlexColumn[]): string | undefined {

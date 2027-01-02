@@ -1,8 +1,5 @@
 import React from 'react'
 import Link from 'next/link'
-import type { CmsDocument } from '../../shared/cms'
-import { latestFirst } from '../../shared/archive-utils'
-import { formatDate } from '../../shared/media'
 import { renderFlexBlock } from '../flex/FlexBlocks'
 import { Arcade, Campus } from '../Decor'
 import { Icon, RichText } from '../ui'
@@ -18,8 +15,8 @@ function Crumbs({ title }: { title: string }) {
   )
 }
 
-/** Inner-page banner on the cream band: breadcrumb and serif title, optional facts on the right, an arcade along its foot. */
-export function PageHero({ title, children }: { title: string; children?: React.ReactNode }) {
+/** Inner-page banner on the cream band: breadcrumb and serif title, an arcade along its foot. */
+export function PageHero({ title }: { title: string }) {
   return (
     <header className="t4-banner">
       <div className="t4-wrap t4-banner__grid">
@@ -27,11 +24,6 @@ export function PageHero({ title, children }: { title: string; children?: React.
           <Crumbs title={title} />
           <h1 className="t4-h t4-h--display">{title}</h1>
         </div>
-        {children && (
-          <div data-t4-reveal className="t4-banner__aside">
-            {children}
-          </div>
-        )}
       </div>
       <Arcade />
     </header>
@@ -40,13 +32,11 @@ export function PageHero({ title, children }: { title: string; children?: React.
 
 /**
  * A page whose first row opens with an h1: the row's heading and side blocks
- * and data cards beside the drawn college front.
+ * beside the drawn college front. The row's data card is left out.
  */
 export function AboutHero({ row, title }: { row: BlockOf<'flexibleRow'>; title: string }) {
   const blocks = row.columns.flatMap((col) => col.blocks || [])
-  const cards = blocks.filter((b) => b.blockType === 'flexDashboardMock')
-  const copy = blocks.filter((b) => b.blockType !== 'flexDashboardMock')
-  const [lead, ...side] = copy
+  const [lead, ...side] = blocks.filter((b) => b.blockType !== 'flexDashboardMock')
 
   return (
     <header className="t4-hero__stage t4-hero__stage--inner">
@@ -58,34 +48,12 @@ export function AboutHero({ row, title }: { row: BlockOf<'flexibleRow'>; title: 
           ) : (
             <h1 className="t4-h t4-h--display">{title}</h1>
           )}
-          {[...side, ...cards].map((b, i) => (
+          {side.map((b, i) => (
             <React.Fragment key={b.id || i}>{renderFlexBlock(b, { alone: false, dark: false })}</React.Fragment>
           ))}
         </div>
         <Campus />
       </div>
     </header>
-  )
-}
-
-export function ArchiveHero({ title, documents }: { title: string; documents: CmsDocument[] }) {
-  const latest = latestFirst(documents).find((d) => d.file?.uploadedAt)?.file?.uploadedAt
-  return (
-    <PageHero title={title}>
-      <dl className="t4-facts">
-        <div>
-          <dt>Documents</dt>
-          <dd>{documents.length}</dd>
-        </div>
-        {latest && (
-          <div>
-            <dt>Last updated</dt>
-            <dd>
-              <time dateTime={latest}>{formatDate(latest, 'long')}</time>
-            </dd>
-          </div>
-        )}
-      </dl>
-    </PageHero>
   )
 }

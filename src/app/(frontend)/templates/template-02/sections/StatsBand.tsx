@@ -1,6 +1,6 @@
 import React from 'react'
 import Reveal from '../motion/Reveal'
-import { Icon, SectionTitle } from '../ui'
+import { Icon } from '../ui'
 import type { BlockOf } from '../types'
 
 type StatsBar = BlockOf<'statsBar'>
@@ -36,7 +36,7 @@ function Principles({ items }: { items: StatsItem[] }) {
   return (
     <section className="t2-section t2-screen">
       <div className="t2-wrap">
-        <SectionTitle tagline="What guides us" />
+        <h2 className="sr-only">What guides us</h2>
         <Reveal as="ul" stagger className={`t2-services t2-cols--${Math.min(items.length, 4)}`}>
           {items.map((item, i) => (
             <li key={item.id || i} className="t2-service">

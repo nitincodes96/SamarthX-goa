@@ -17,7 +17,7 @@ export default function ImpactLedger(block: Statistics) {
   return (
     <section className="t2-section t2-screen">
       <div className="t2-wrap">
-        <SectionTitle tagline="In numbers" heading={block.sectionHeading} description={block.sectionDescription} />
+        <SectionTitle heading={block.sectionHeading} description={block.sectionDescription} />
 
         <ol className={`t2-pills t2-cols--${Math.min(stats.length, 4)}`}>
           {stats.map((stat, i) => (

@@ -2240,13 +2240,6 @@ body:where([data-template="template-04"]) {
   text-align: left !important;
 }
 
-:where([data-template="template-04"]) .t4-banner__aside {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-}
-
 :where([data-template="template-04"]) .t4-crumbs {
   display: flex;
   flex-wrap: wrap;
@@ -2263,34 +2256,6 @@ body:where([data-template="template-04"]) {
 
 :where([data-template="template-04"]) .t4-crumbs a:hover {
   text-decoration: underline;
-}
-
-:where([data-template="template-04"]) .t4-facts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  width: 100%;
-}
-
-:where([data-template="template-04"]) .t4-facts div {
-  padding: 2px 18px;
-  border-left: 2px solid var(--t4-navy);
-}
-
-:where([data-template="template-04"]) .t4-facts dt {
-  color: var(--t4-muted);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-:where([data-template="template-04"]) .t4-facts dd {
-  margin-top: 4px;
-  color: var(--t4-navy);
-  font-family: var(--t4-serif);
-  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
-  letter-spacing: -0.02em;
 }
 
 /* ── Flexible rows ──────────────────────────────────────── */
@@ -2925,10 +2890,6 @@ body:where([data-template="template-04"]) {
     gap: 16px;
   }
 
-  :where([data-template="template-04"]) .t4-facts {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   :where([data-template="template-04"]) .t4-btn {
     white-space: normal;
   }
@@ -2954,5 +2915,112 @@ body:where([data-template="template-04"]) {
 
   :where([data-template="template-04"]) :is(.t4-news__item, .t4-blog__lead):hover img {
     scale: none;
+  }
+}
+
+/* ── About page alignment ───────────────────────────────── */
+:where([data-template="template-04"]) .t4-flex__col {
+  gap: 28px;
+}
+
+:where([data-template="template-04"]) .t4-flex__col > .t4-status {
+  padding-top: 16px;
+  border-top: 1px solid var(--t4-hairline);
+}
+
+:where([data-template="template-04"]) .t4-navy .t4-flex__col > .t4-status {
+  border-color: var(--t4-on-navy-line);
+}
+
+/* Values, labels and notes share their rows across the figures. */
+:where([data-template="template-04"]) .t4-figures--aligned .t4-figure {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 8px;
+}
+
+:where([data-template="template-04"]) .t4-figures--aligned .t4-figure__value {
+  align-self: end;
+}
+
+:where([data-template="template-04"]) .t4-row:not(:has(.t4-row__text)) .t4-dot {
+  grid-row: auto;
+  align-self: center;
+}
+
+:where([data-template="template-04"]) .t4-modules--n1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:where([data-template="template-04"]) .t4-modules--n1 .t4-module:not(:has(.t4-dot svg)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:where([data-template="template-04"]) .t4-modules--n1 .t4-module:not(:has(.t4-dot svg)) .t4-dot {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  :where([data-template="template-04"]) .t4-hero__stage--inner .t4-hero__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  }
+
+  :where([data-template="template-04"]) .t4-hero__stage--inner .t4-hero__copy {
+    padding-bottom: clamp(56px, 6vw, 88px);
+  }
+
+  :where([data-template="template-04"]) .t4-hero__stage--inner .t4-campus {
+    width: 100%;
+  }
+
+  :where([data-template="template-04"]) .t4-modules--n3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  :where([data-template="template-04"]) .t4-modules--n3 .t4-module {
+    grid-template-columns: minmax(0, 1fr);
+    grid-row: span 2;
+    grid-template-rows: auto 1fr;
+  }
+
+  :where([data-template="template-04"]) .t4-modules--n3 .t4-points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* A statement and the text that follows it stand side by side. */
+  :where([data-template="template-04"]) .t4-rich--statement:has(> p ~ p) {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: 48px;
+  }
+
+  :where([data-template="template-04"]) .t4-rich--statement:has(> p ~ p) > .t4-h {
+    grid-column: 1 / -1;
+  }
+
+  :where([data-template="template-04"]) .t4-rich--statement:has(> p ~ p) > p {
+    grid-column: 2;
+    align-self: end;
+  }
+
+  :where([data-template="template-04"]) .t4-rich--statement:has(> p ~ p) > p:first-of-type {
+    grid-column: 1;
+    align-self: start;
+  }
+}
+
+:where([data-template="template-04"]) .t4-module > .t4-dot {
+  justify-self: start;
+}
+
+:where([data-template="template-04"]) .t4-flex--split > .t4-flex__col:first-child > :first-child > .t4-rich > .t4-h:first-child {
+  font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.5rem);
+  line-height: 1.2;
+}
+
+@media (min-width: 720px) and (max-width: 1023px) {
+  :where([data-template="template-04"]) .t4-modules--n3 .t4-module:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }

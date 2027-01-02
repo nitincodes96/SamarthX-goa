@@ -1850,10 +1850,6 @@ html.lenis body {
   padding-block: clamp(2rem, 5vh, 3.5rem) clamp(1.5rem, 4vh, 2.5rem);
 }
 
-:where([data-template="template-02"]) .t2-banner--about {
-  justify-content: flex-start;
-}
-
 :where([data-template="template-02"]) .t2-banner__grid {
   display: flex;
   justify-content: space-between;
@@ -1863,14 +1859,6 @@ html.lenis body {
 
 :where([data-template="template-02"]) .t2-banner__grid > :first-child {
   max-width: 44rem;
-}
-
-:where([data-template="template-02"]) .t2-banner__aside {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.25rem;
-  max-width: 28rem;
 }
 
 :where([data-template="template-02"]) .t2-crumbs {
@@ -1898,26 +1886,48 @@ html.lenis body {
   height: 0.5rem;
 }
 
-:where([data-template="template-02"]) .t2-banner__visual {
-  position: relative;
-  flex: 1;
-  margin-top: clamp(1.5rem, 4vh, 3rem);
+/* About hero: text beside a photo, with the data chips on the photo's lower edge. */
+:where([data-template="template-02"]) .t2-about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 5rem);
 }
 
-:where([data-template="template-02"]) .t2-banner__media {
-  height: 100%;
-  min-height: clamp(13rem, 36vh, 28rem);
+:where([data-template="template-02"]) .t2-about--text {
+  grid-template-columns: minmax(0, 44rem);
+}
+
+:where([data-template="template-02"]) .t2-about__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(1rem, 2.4vh, 1.5rem);
+}
+
+:where([data-template="template-02"]) .t2-about__media {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
   border-radius: var(--t2-r-lg);
   background: var(--t2-card-2);
 }
 
-:where([data-template="template-02"]) .t2-banner__badges {
-  position: absolute;
-  right: clamp(1rem, 3vw, 2.5rem);
-  bottom: clamp(1rem, 3vw, 2.5rem);
+:where([data-template="template-02"]) .t2-about__media img {
+  object-fit: cover;
+}
+
+:where([data-template="template-02"]) .t2-about__chips {
+  position: relative;
   display: flex;
-  align-items: flex-end;
+  justify-content: space-between;
+  align-items: center;
   gap: 1rem;
+}
+
+:where([data-template="template-02"]) .t2-about__visual .t2-about__chips {
+  margin-top: -4rem;
+  padding-inline: clamp(1rem, 2vw, 2rem);
 }
 
 /* A dashboard mock's figure as a round achievement badge. */
@@ -1986,33 +1996,6 @@ html.lenis body {
   gap: 0.4rem;
   color: var(--t2-soft);
   font-size: 0.8125rem;
-}
-
-:where([data-template="template-02"]) .t2-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-:where([data-template="template-02"]) .t2-facts > div {
-  padding: 1rem 1.5rem;
-  border: 1px solid var(--t2-border);
-  border-radius: var(--t2-r);
-  background: var(--t2-card);
-}
-
-:where([data-template="template-02"]) .t2-facts dt {
-  color: var(--t2-soft);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-:where([data-template="template-02"]) .t2-facts dd {
-  color: var(--t2-ink);
-  font-size: 1.4rem;
-  font-weight: 600;
 }
 
 /* ── Flexible rows ──────────────────────────────────────── */
@@ -3012,6 +2995,10 @@ html.lenis body {
 /* ── Responsive ─────────────────────────────────────────── */
 
 @media (max-width: 1079px) {
+  :where([data-template="template-02"]) .t2-about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   :where([data-template="template-02"]) .t2-header__bar {
     grid-template-columns: minmax(0, 1fr) auto;
     padding-left: 1.25rem;
@@ -3236,10 +3223,17 @@ html.lenis body {
     display: none;
   }
 
-  :where([data-template="template-02"]) .t2-banner__badges {
-    position: static;
-    flex-wrap: wrap;
-    margin-top: 1rem;
+  :where([data-template="template-02"]) .t2-about__visual .t2-about__chips {
+    margin-top: -2rem;
+    padding-inline: 0.75rem;
+  }
+
+  :where([data-template="template-02"]) .t2-about__chips .t2-badge {
+    width: 6.5rem;
+  }
+
+  :where([data-template="template-02"]) .t2-about__chips .t2-badge__label {
+    font-size: 0.625rem;
   }
 
   :where([data-template="template-02"]) .t2-doc {
@@ -3295,5 +3289,76 @@ html.lenis body {
   :where([data-template="template-02"]) .t2-hcard__frame,
   :where([data-template="template-02"]) .t2-blog__thumb img {
     transition: none;
+  }
+}
+
+/* ── Circulars banner art ───────────────────────────────── */
+:where([data-template="template-02"]) .t2-banner:has(.t2-banner__art) {
+  padding-bottom: 0;
+}
+
+:where([data-template="template-02"]) .t2-banner__grid--art {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(36rem, 50%);
+  align-items: end;
+  border-bottom: 1px solid var(--t2-border);
+}
+
+:where([data-template="template-02"]) .t2-banner__grid--art > :first-child {
+  align-self: center;
+  padding-bottom: clamp(1.5rem, 4vh, 2.5rem);
+}
+
+:where([data-template="template-02"]) .t2-art {
+  display: block;
+  width: 100%;
+}
+
+:where([data-template="template-02"]) .t2-art .is-ink {
+  fill: var(--t2-ink);
+}
+
+:where([data-template="template-02"]) .t2-art .is-deep {
+  fill: var(--t2-deep);
+}
+
+:where([data-template="template-02"]) .t2-art .is-tint {
+  fill: color-mix(in srgb, var(--t2-ink) 32%, var(--t2-paper));
+}
+
+:where([data-template="template-02"]) .t2-art .is-accent {
+  fill: var(--t2-accent);
+}
+
+:where([data-template="template-02"]) .t2-art .is-paper {
+  fill: var(--t2-paper);
+}
+
+:where([data-template="template-02"]) .t2-art .is-line {
+  fill: var(--t2-border);
+}
+
+@media (min-width: 900px) {
+  :where([data-template="template-02"]) .t2-archive__grid--solo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :where([data-template="template-02"]) .t2-archive__grid--solo .t2-featured {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  :where([data-template="template-02"]) .t2-archive__grid--solo .t2-featured .t2-doc-actions {
+    grid-column: 3;
+  }
+}
+
+@media (max-width: 719px) {
+  :where([data-template="template-02"]) .t2-banner__art {
+    display: none;
+  }
+
+  :where([data-template="template-02"]) .t2-banner__grid--art {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

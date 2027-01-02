@@ -2,17 +2,15 @@ import React from 'react'
 import Odometer from '../motion/Odometer'
 import Reveal from '../motion/Reveal'
 import { Icon, SectionTitle } from '../ui'
-import SchoolScape from './SchoolScape'
 import type { BlockOf } from '../types'
 
-/** Figures on the brand colour, above a drawn school landscape. */
+/** Figures on the brand colour. */
 export default function Figures(block: BlockOf<'statistics'>) {
   const stats = (block.stats || []).filter((s) => s.label || s.numericValue != null)
   if (!stats.length) return null
 
   return (
-    <section className="t9-ink t9-section t9-impact">
-      <SchoolScape />
+    <section className="t9-ink t9-section">
       <div className="t9-wrap">
         <SectionTitle heading={block.sectionHeading} description={block.sectionDescription} />
         <Reveal as="ul" stagger className={`t9-figures t9-cols--${Math.min(stats.length, 4)}`}>

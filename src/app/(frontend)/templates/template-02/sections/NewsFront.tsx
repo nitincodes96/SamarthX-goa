@@ -55,7 +55,6 @@ export default async function NewsFront(block: NewsBlock) {
       <div className="t2-wrap">
         <SectionTitle
           split
-          tagline="News"
           heading={block.sectionHeading}
           description={block.sectionDescription}
           action={

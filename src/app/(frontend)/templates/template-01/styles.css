@@ -860,12 +860,6 @@ body:where([data-template="template-01"]) {
   }
 }
 
-@keyframes ed-grow {
-  from {
-    transform: scaleY(0);
-  }
-}
-
 @keyframes ed-flow {
   to {
     stroke-dashoffset: -20;
@@ -2075,49 +2069,51 @@ body:where([data-template="template-01"]) {
   letter-spacing: -0.03em;
 }
 
-:where([data-template="template-01"]) .ed-dash__charts {
-  display: grid;
-  gap: 1px;
-}
-
-:where([data-template="template-01"]) .ed-dash__charts svg {
+:where([data-template="template-01"]) .ed-college {
+  display: block;
   width: 100%;
-  height: 150px;
-  padding: 1.5rem 1.5rem 0;
-  box-shadow: 1px 0 0 rgb(255 255 255 / 18%);
+  height: auto;
 }
 
-:where([data-template="template-01"]) .ed-dash__charts svg:last-child {
-  box-shadow: none;
+:where([data-template="template-01"]) .co-wall {
+  fill: #b4c2d5;
 }
 
-:where([data-template="template-01"]) .ed-dash__charts rect {
-  fill: #8fa6c6;
-  transform-box: fill-box;
-  transform-origin: bottom;
-  animation: ed-grow 0.7s var(--ed-ease) backwards;
+:where([data-template="template-01"]) .co-front {
+  fill: #e6ecf4;
 }
 
-:where([data-template="template-01"]) .ed-dash__charts rect.is-peak {
+:where([data-template="template-01"]) .co-roof {
+  fill: #6f8db8;
+}
+
+:where([data-template="template-01"]) .co-glass {
+  fill: #34507a;
+}
+
+:where([data-template="template-01"]) .co-lit {
   fill: var(--brand-accent);
 }
 
-:where([data-template="template-01"]) .ed-dash__trend {
-  display: block;
-  width: 100%;
-  height: 130px;
-  border-top: 1px solid rgb(255 255 255 / 18%);
-}
-
-:where([data-template="template-01"]) .ed-dash__area {
-  fill: rgb(255 255 255 / 8%);
-}
-
-:where([data-template="template-01"]) .ed-dash__line {
-  fill: none;
-  stroke: #fff;
+:where([data-template="template-01"]) .co-clock {
+  fill: #fff;
+  stroke: #6f8db8;
   stroke-width: 2;
-  vector-effect: non-scaling-stroke;
+}
+
+:where([data-template="template-01"]) .co-hand {
+  fill: none;
+  stroke: var(--ed-deep);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+:where([data-template="template-01"]) .co-tree {
+  fill: #3b5a86;
+}
+
+:where([data-template="template-01"]) .co-ground {
+  fill: rgb(255 255 255 / 12%);
 }
 
 :where([data-template="template-01"]) .ed-dash__note {
@@ -2565,8 +2561,4 @@ body:where([data-template="template-01"]) {
     flex: 1;
   }
 
-  :where([data-template="template-01"]) .ed-dash__charts svg {
-    height: 100px;
-    padding: 0.875rem 0.75rem 0;
-  }
 }

@@ -1,7 +1,6 @@
 import React from 'react'
-import { isDarkColor, type MediaInfo } from '../../shared/media'
+import { isDarkColor } from '../../shared/media'
 import { Steps } from '../Decor'
-import PhotoBand from '../sections/PhotoBand'
 import { SectionTitle } from '../ui'
 import { FLEX_TYPES, renderFlexBlock } from './FlexBlocks'
 import type { BlockOf, FlexBlock, FlexColumn } from '../types'
@@ -55,7 +54,7 @@ function columnTemplate(columns: FlexColumn[]): string | undefined {
   return widths.map((w) => `minmax(0, ${w || share}fr)`).join(' ')
 }
 
-export type Tone = 'ink' | 'accent' | 'photo' | 'paper' | 'mist'
+export type Tone = 'ink' | 'accent' | 'paper' | 'mist'
 
 const onlyBlock = (row: FlexRow) => {
   const blocks = row.columns?.flatMap((c) => c.blocks || []) || []
@@ -67,59 +66,47 @@ export const isStatementRow = (row: FlexRow) => onlyBlock(row) === 'flexRichText
 
 /**
  * Which colour block a row sits on: a statement takes the accent, a row of
- * figures the photo, a dark CMS background the brand colour; the rest alternate
+ * figures or a dark CMS background the brand colour; the rest alternate
  * between white and the pale tint.
  */
 export function toneOf(row: FlexRow, lightIndex: number): Tone {
   if (isStatementRow(row)) return 'accent'
-  if (onlyBlock(row) === 'flexStatsCards') return 'photo'
-  if (isDarkColor(row.sectionBgColor)) return 'ink'
+  if (onlyBlock(row) === 'flexStatsCards' || isDarkColor(row.sectionBgColor)) return 'ink'
   return lightIndex % 2 ? 'mist' : 'paper'
 }
 
 const TONE_CLASS = { ink: 't9-ink', accent: 't9-accent t9-statement', mist: 't9-alt', paper: '' }
 
 /** A flexible row as a section. */
-export default function FlexSection({ tone, photo, ...block }: FlexRow & { tone: Tone; photo?: MediaInfo | null }) {
+export default function FlexSection({ tone, ...block }: FlexRow & { tone: Tone }) {
   const columns = foldColumns(block.columns)
   const single = columns.length === 1
   const statement = isStatementRow(block)
 
-  const content = (
-    <div className="t9-wrap">
-      <SectionTitle
-        heading={block.sectionHeading}
-        description={block.sectionDescription}
-        layout={block.headingAlignment === 'center' ? 'center' : 'split'}
-      />
-      <div
-        className={`t9-flex ${single ? '' : 't9-flex--split'}`}
-        style={
-          { '--t9-cols': columnTemplate(columns), alignItems: block.verticalAlign || 'center' } as React.CSSProperties
-        }
-      >
-        {columns.map((col, i) => (
-          <div key={col.id || i} className="t9-flex__col">
-            {col.blocks?.map((b, j) => (
-              <React.Fragment key={b.id || j}>{renderFlexBlock(b, { alone: statement })}</React.Fragment>
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-
-  if (tone === 'photo') {
-    return (
-      <PhotoBand photo={photo} className="t9-section">
-        {content}
-      </PhotoBand>
-    )
-  }
   return (
     <section className={`t9-section ${TONE_CLASS[tone]}`}>
       {(tone === 'ink' || tone === 'accent') && <Steps />}
-      {content}
+      <div className="t9-wrap">
+        <SectionTitle
+          heading={block.sectionHeading}
+          description={block.sectionDescription}
+          layout={block.headingAlignment === 'center' ? 'center' : 'split'}
+        />
+        <div
+          className={`t9-flex ${single ? '' : 't9-flex--split'}`}
+          style={
+            { '--t9-cols': columnTemplate(columns), alignItems: block.verticalAlign || 'center' } as React.CSSProperties
+          }
+        >
+          {columns.map((col, i) => (
+            <div key={col.id || i} className="t9-flex__col">
+              {col.blocks?.map((b, j) => (
+                <React.Fragment key={b.id || j}>{renderFlexBlock(b, { alone: statement })}</React.Fragment>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   )
 }

@@ -127,7 +127,12 @@ export function FlexFeatures({ block }: { block: FlexBlockOf<'flexFeatureCards'>
 }
 
 /** A dashboard mock's real content: the badge as a figure card, chips as labels, summary and sync line as text. */
-export function FlexDataChips({ block, dark }: { block: FlexBlockOf<'flexDashboardMock'>; dark: boolean }) {
+export function FlexDataChips({ block, dark, art }: {
+  block: FlexBlockOf<'flexDashboardMock'>
+  dark: boolean
+  /** Drawing that fills what is left of the card below its text. */
+  art?: React.ReactNode
+}) {
   if (block.layoutVariant === 'syncStatusPanel') {
     return block.syncFooterText ? (
       <p className="t3-status">
@@ -162,6 +167,7 @@ export function FlexDataChips({ block, dark }: { block: FlexBlockOf<'flexDashboa
           {block.syncFooterText}
         </p>
       )}
+      {art}
     </div>
   )
 }

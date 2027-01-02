@@ -20,15 +20,24 @@ function Crumbs({ title }: { title: string }) {
   )
 }
 
-/** Inner-page banner: breadcrumb and title over a photo. */
-export function PageHero({ title, photo }: { title: string; photo?: MediaInfo | null }) {
+/** Inner-page banner: breadcrumb and title over a photo, or beside the given art. */
+export function PageHero({ title, photo, art }: {
+  title: string
+  photo?: MediaInfo | null
+  art?: React.ReactNode
+}) {
   return (
     <PhotoBand as="header" photo={photo} className="t9-banner">
-      <div className="t9-wrap">
+      <div className={`t9-wrap ${art ? 't9-banner__grid' : ''}`}>
         <Reveal immediate className="t9-banner__copy">
           <Crumbs title={title} />
           <h1 className="t9-h t9-h--page">{title}</h1>
         </Reveal>
+        {art && (
+          <Reveal immediate className="t9-banner__art">
+            {art}
+          </Reveal>
+        )}
       </div>
     </PhotoBand>
   )

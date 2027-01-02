@@ -1,13 +1,9 @@
 import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import type { CmsDocument } from '../../shared/cms'
-import { formatDate } from '../../shared/media'
-import { Drift, ParallaxMedia } from '../motion/Parallax'
 import Reveal from '../motion/Reveal'
 import { renderFlexBlock } from '../flex/FlexBlocks'
 import { RichText } from '../ui'
-import { latestFirst } from '../../shared/archive-utils'
 import type { StageImage } from './HeroCards'
 import type { BlockOf } from '../types'
 
@@ -21,18 +17,18 @@ function Crumbs({ title }: { title: string }) {
   )
 }
 
-/** Inner-page banner: breadcrumb and title on the left, optional facts on the right. */
-export function PageHero({ title, children }: { title: string; children?: React.ReactNode }) {
+/** Inner-page banner: breadcrumb and title on the left, optional art on the right. */
+export function PageHero({ title, art }: { title: string; art?: React.ReactNode }) {
   return (
     <header className="t2-banner">
-      <div className="t2-wrap t2-banner__grid">
+      <div className={`t2-wrap t2-banner__grid ${art ? 't2-banner__grid--art' : ''}`}>
         <Reveal immediate>
           <Crumbs title={title} />
           <h1 className="t2-h t2-h--page">{title}</h1>
         </Reveal>
-        {children && (
-          <Reveal immediate delay={150} className="t2-banner__aside">
-            {children}
+        {art && (
+          <Reveal immediate delay={150} className="t2-banner__art">
+            {art}
           </Reveal>
         )}
       </div>
@@ -42,8 +38,8 @@ export function PageHero({ title, children }: { title: string; children?: React.
 
 /**
  * About-style hero, built from a page whose first row opens with an h1: the
- * row's text and buttons as an inner banner, then a wide rounded CMS image
- * (from the site's hero) with the row's data chips as round badges over it.
+ * row's text and buttons on the left, a CMS image (from the site's hero) on the
+ * right with the row's data chips resting on its lower edge.
  */
 export function AboutHero({ row, title, image }: {
   row: BlockOf<'flexibleRow'>
@@ -54,68 +50,42 @@ export function AboutHero({ row, title, image }: {
   const chips = blocks.filter((b) => b.blockType === 'flexDashboardMock')
   const copy = blocks.filter((b) => b.blockType !== 'flexDashboardMock')
   const [lead, ...side] = copy
+  const hasVisual = Boolean(image) || chips.length > 0
 
   return (
-    <section className="t2-banner t2-banner--about t2-screen">
-      <div className="t2-wrap">
-        <div className="t2-banner__grid">
-          <Reveal immediate>
+    <section className="t2-banner">
+      <div className={`t2-wrap t2-about ${hasVisual ? '' : 't2-about--text'}`}>
+        <Reveal immediate stagger className="t2-about__copy">
+          <div>
             <Crumbs title={title} />
             {lead?.blockType === 'flexRichText' ? (
               <RichText data={lead.content} demoteHeadings={false} className="t2-rich--page" />
             ) : (
               <h1 className="t2-h t2-h--page">{title}</h1>
             )}
-          </Reveal>
-          {side.length > 0 && (
-            <Reveal immediate stagger delay={150} className="t2-banner__aside">
-              {side.map((b, i) => (
-                <div key={b.id || i}>{renderFlexBlock(b, { alone: false, dark: false })}</div>
-              ))}
-            </Reveal>
-          )}
-        </div>
+          </div>
+          {side.map((b, i) => (
+            <div key={b.id || i}>{renderFlexBlock(b, { alone: false, dark: false })}</div>
+          ))}
+        </Reveal>
 
-        {(image || chips.length > 0) && (
-          <Reveal immediate delay={300} y={48} className="t2-banner__visual">
+        {hasVisual && (
+          <Reveal immediate delay={200} className={image ? 't2-about__visual' : ''}>
             {image && (
-              <ParallaxMedia className="t2-banner__media" amount={5}>
-                <Image src={image.url} alt={image.alt} fill priority sizes="92vw" className="t2-contain" />
-              </ParallaxMedia>
+              <div className="t2-about__media">
+                <Image src={image.url} alt={image.alt} fill priority sizes="(min-width: 1080px) 46vw, 92vw" />
+              </div>
             )}
             {chips.length > 0 && (
-              <Drift y={60} className="t2-banner__badges">
+              <div className="t2-about__chips">
                 {chips.map((b, i) => (
                   <React.Fragment key={b.id || i}>{renderFlexBlock(b, { alone: false, dark: false })}</React.Fragment>
                 ))}
-              </Drift>
+              </div>
             )}
           </Reveal>
         )}
       </div>
     </section>
-  )
-}
-
-/** Documents page: the banner with figures drawn from the documents themselves. */
-export function ArchiveHero({ title, documents }: { title: string; documents: CmsDocument[] }) {
-  const latest = latestFirst(documents).find((d) => d.file?.uploadedAt)?.file?.uploadedAt
-  return (
-    <PageHero title={title}>
-      <dl className="t2-facts">
-        <div>
-          <dt>Documents</dt>
-          <dd>{documents.length}</dd>
-        </div>
-        {latest && (
-          <div>
-            <dt>Last updated</dt>
-            <dd>
-              <time dateTime={latest}>{formatDate(latest, 'long')}</time>
-            </dd>
-          </div>
-        )}
-      </dl>
-    </PageHero>
   )
 }

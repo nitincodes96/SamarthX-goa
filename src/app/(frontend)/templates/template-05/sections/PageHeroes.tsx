@@ -1,14 +1,11 @@
 import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import type { CmsDocument } from '../../shared/cms'
-import { formatDate } from '../../shared/media'
 import { BannerNodes } from '../Decor'
 import { Drift, ParallaxMedia } from '../motion/Parallax'
 import Reveal from '../motion/Reveal'
 import { renderFlexBlock } from '../flex/FlexBlocks'
 import { RichText } from '../ui'
-import { latestFirst } from '../../shared/archive-utils'
 import type { StageImage } from './HeroCards'
 import type { BlockOf } from '../types'
 
@@ -22,21 +19,16 @@ function Crumbs({ title }: { title: string }) {
   )
 }
 
-/** Inner-page banner: breadcrumb and title on the left; facts, or the node graph, on the right. */
-export function PageHero({ title, children }: { title: string; children?: React.ReactNode }) {
+/** Inner-page banner: breadcrumb and title on the left, the node graph on the right. */
+export function PageHero({ title }: { title: string }) {
   return (
     <header className="t5-banner">
-      {!children && <BannerNodes />}
+      <BannerNodes />
       <div className="t5-wrap t5-banner__grid">
         <Reveal immediate>
           <Crumbs title={title} />
           <h1 className="t5-h t5-h--page">{title}</h1>
         </Reveal>
-        {children && (
-          <Reveal immediate delay={150} className="t5-banner__aside">
-            {children}
-          </Reveal>
-        )}
       </div>
     </header>
   )
@@ -96,28 +88,5 @@ export function AboutHero({ row, title, image }: {
         )}
       </div>
     </section>
-  )
-}
-
-/** Documents page: the banner with figures drawn from the documents themselves. */
-export function ArchiveHero({ title, documents }: { title: string; documents: CmsDocument[] }) {
-  const latest = latestFirst(documents).find((d) => d.file?.uploadedAt)?.file?.uploadedAt
-  return (
-    <PageHero title={title}>
-      <dl className="t5-facts">
-        <div>
-          <dt>Documents</dt>
-          <dd>{documents.length}</dd>
-        </div>
-        {latest && (
-          <div>
-            <dt>Last updated</dt>
-            <dd>
-              <time dateTime={latest}>{formatDate(latest, 'long')}</time>
-            </dd>
-          </div>
-        )}
-      </dl>
-    </PageHero>
   )
 }

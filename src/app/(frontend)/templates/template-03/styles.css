@@ -2052,30 +2052,6 @@ body:where([data-template="template-03"]) {
   flex: 1;
 }
 
-:where([data-template="template-03"]) .t3-facts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  width: 100%;
-}
-
-:where([data-template="template-03"]) .t3-facts div {
-  padding-top: 16px;
-  border-top: 2px solid var(--t3-navy);
-}
-
-:where([data-template="template-03"]) .t3-facts dt {
-  color: var(--t3-faint);
-  font-size: 0.875rem;
-}
-
-:where([data-template="template-03"]) .t3-facts dd {
-  color: var(--t3-navy);
-  font-size: clamp(1.25rem, 1rem + 1vw, 2rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
 /* ── Flexible rows ──────────────────────────────────────── */
 :where([data-template="template-03"]) .t3-flex--split {
   display: grid;
@@ -3013,5 +2989,75 @@ body:where([data-template="template-03"]) {
 
   :where([data-template="template-03"]) :is(.t3-btn, .t3-card):hover {
     translate: none;
+  }
+}
+
+/* ── Circulars banner art ───────────────────────────────── */
+:where([data-template="template-03"]) .t3-banner__grid--art {
+  grid-template-columns: minmax(0, 1fr) min(660px, 50%);
+}
+
+:where([data-template="template-03"]) .t3-banner__grid--art > div:first-child {
+  align-self: center;
+  padding-bottom: var(--t3-band);
+}
+
+:where([data-template="template-03"]) .t3-tiles svg {
+  width: 100%;
+}
+
+:where([data-template="template-03"]) .t3-tiles path {
+  fill: currentColor;
+}
+
+:where([data-template="template-03"]) .t3-tiles .t3-mosaic__stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 9;
+}
+
+:where([data-template="template-03"]) .t3-tiles .t3-tiles__ink {
+  fill: var(--t3-accent);
+}
+
+@media (max-width: 719px) {
+  :where([data-template="template-03"]) .t3-tiles {
+    display: none;
+  }
+
+  :where([data-template="template-03"]) .t3-banner__grid--art {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+:where([data-template="template-03"]) .t3-cardart {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 12px -24px -24px;
+  overflow: hidden;
+  border-radius: 0 0 calc(var(--t3-r-md) - 1px) calc(var(--t3-r-md) - 1px);
+}
+
+:where([data-template="template-03"]) .t3-cardart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+:where([data-template="template-03"]) .t3-cardart path {
+  fill: currentColor;
+}
+
+:where([data-template="template-03"]) .t3-cardart .t3-mosaic__stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 7;
+}
+
+@media (max-width: 1023px) {
+  :where([data-template="template-03"]) .t3-cardart {
+    display: none;
   }
 }

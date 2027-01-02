@@ -36,7 +36,6 @@ export default async function BlogRail(block: BlogBlock) {
         <SectionTitle
           split
           light
-          tagline="Blog"
           heading={block.sectionHeading}
           description={block.sectionDescription}
           action={

@@ -7,7 +7,6 @@ import Icon from '../../shared/icons'
 import type { MediaInfo } from '../../shared/media'
 import { Drift } from '../motion/Parallax'
 import Reveal from '../motion/Reveal'
-import { Tagline } from '../ui'
 
 export interface Shot {
   key: string
@@ -35,7 +34,6 @@ export default function AppShowcase({ heading, description, shots, zoomable }: {
     <section className="t2-section t2-screen t2-tint">
       <div className="t2-wrap t2-showcase">
         <Reveal className="t2-showcase__copy">
-          <Tagline>Screenshots</Tagline>
           {heading && <h2 className="t2-h t2-h--h2">{heading}</h2>}
           {description && <p className="t2-lead">{description}</p>}
           {captions.length > 0 && (

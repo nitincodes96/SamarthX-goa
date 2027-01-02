@@ -20,7 +20,6 @@ export default async function CircularsPreview() {
     <section className="t2-section t2-section--tight">
       <div className="t2-wrap t2-notices">
         <SectionTitle
-          tagline="Notice board"
           heading="Latest circulars"
           action={
             <PillLink href={`/goa/${CIRCULARS_SLUG}`} variant="secondary">

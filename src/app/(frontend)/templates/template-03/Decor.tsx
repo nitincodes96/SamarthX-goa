@@ -116,3 +116,65 @@ export function Mosaic() {
     </svg>
   )
 }
+
+const CIRCULAR_TILES: Record<string, React.ReactNode> = {
+  ...TILES,
+  page: (
+    <>
+      <path d="M22 12h38l18 18v58H22z" />
+      <path className="t3-tiles__ink" d="M33 42h34v6H33zM33 55h34v6H33zM33 68h20v6H33z" />
+    </>
+  ),
+  pages: <path d="M14 14h46v10H24v50H14zM34 32h52v56H34z" />,
+  tick: <path className="t3-mosaic__stroke" d="m24 52 18 18 34-38" />,
+  search: <path className="t3-mosaic__stroke" d="M44 20a24 24 0 1 0 0 48 24 24 0 1 0 0-48M62 62l20 20" />,
+  folder: <path d="M12 22h28l8 10h40v46H12z" />,
+  download: <path d="M44 16h12v34h14L50 70 30 50h14zM22 76h56v10H22z" />,
+}
+
+const CIRCULAR_ROWS = [
+  'quarter:d page:a search:b arcs:c folder:e leaf:a',
+  'folder:b tick:e pages:c quarterB:a download:d page:c',
+].map((row) => row.split(' ').map((tile) => tile.split(':')))
+
+/** Circulars page: a block of document tiles standing on the banner's hairline. */
+export function CircularTiles() {
+  return (
+    <div data-t3-reveal className="t3-ill t3-tiles" aria-hidden="true">
+      <svg viewBox="0 0 600 200" focusable="false">
+        {CIRCULAR_ROWS.flatMap((row, y) =>
+          row.map(([shape, tone], x) => (
+            <g key={`${x}-${y}`} className={`t3-mosaic__${tone}`} transform={`translate(${x * 100} ${y * 100})`}>
+              <rect width="100.5" height="100.5" />
+              {CIRCULAR_TILES[shape]}
+            </g>
+          )),
+        )}
+      </svg>
+    </div>
+  )
+}
+
+const CAMPUS_ROWS = [
+  'quarterB:d leaf:a globe:c quarter:b',
+  'arch:b book:e columns:a arcs:c',
+  'columns:c arch:a steps:e book:d',
+].map((row) => row.split(' ').map((tile) => tile.split(':')))
+
+/** Tiles of arches, columns and books that fill the foot of the About hero's data card. */
+export function CampusTiles() {
+  return (
+    <div className="t3-cardart" aria-hidden="true">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" focusable="false">
+        {CAMPUS_ROWS.flatMap((row, y) =>
+          row.map(([shape, tone], x) => (
+            <g key={`${x}-${y}`} className={`t3-mosaic__${tone}`} transform={`translate(${x * 100} ${y * 100})`}>
+              <rect width="100.5" height="100.5" />
+              {TILES[shape]}
+            </g>
+          )),
+        )}
+      </svg>
+    </div>
+  )
+}

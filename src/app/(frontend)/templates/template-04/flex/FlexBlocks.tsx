@@ -32,7 +32,7 @@ export function FlexStats({ block }: { block: FlexBlockOf<'flexStatsCards'> }) {
   const cards = (block.cards || []).filter((c) => c.value || c.label)
   if (!cards.length) return null
   return (
-    <ul data-t4-reveal="stagger" className={`t4-figures t4-figures--n${Math.min(cards.length, 4)}`}>
+    <ul data-t4-reveal="stagger" className={`t4-figures t4-figures--aligned t4-figures--n${Math.min(cards.length, 4)}`}>
       {cards.map((card, i) => (
         <li key={card.id || i} className="t4-figure">
           <p className={`t4-figure__value ${(card.value || '').length > 9 ? 't4-figure__value--long' : ''}`}>{card.value}</p>
@@ -80,13 +80,15 @@ function Points({ points }: { points: FeatureCard['points'] }) {
   )
 }
 
+const perRow = (count: number) => (count % 3 === 0 ? 3 : Math.min(count, 2))
+
 /**
- * Cards with points as surface cards, two to a row where they fit: the
- * icon in the left gutter, title and text, then the points in two columns.
+ * Cards with points as surface cards, up to three to a row so that no row is
+ * left part empty: icon, title and text, then the points.
  */
 function Modules({ cards }: { cards: FeatureCard[] }) {
   return (
-    <ul data-t4-reveal="stagger" className="t4-modules">
+    <ul data-t4-reveal="stagger" className={`t4-modules t4-modules--n${perRow(cards.length)}`}>
       {cards.map((card, i) => (
         <li key={card.id || i} className="t4-module">
           <span className="t4-dot t4-dot--lg">
@@ -106,7 +108,7 @@ function Modules({ cards }: { cards: FeatureCard[] }) {
 /** Cards without points as bordered cards in a grid. */
 function Features({ cards }: { cards: FeatureCard[] }) {
   return (
-    <ul data-t4-reveal="stagger" className={`t4-cards t4-cards--n${Math.min(cards.length, 3)}`}>
+    <ul data-t4-reveal="stagger" className={`t4-cards t4-cards--n${cards.length === 4 ? 4 : Math.min(cards.length, 3)}`}>
       {cards.map((card, i) => (
         <li key={card.id || i} className="t4-card">
           <span className="t4-dot">

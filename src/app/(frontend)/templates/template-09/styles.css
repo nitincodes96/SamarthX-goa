@@ -1373,118 +1373,6 @@ html.lenis body {
 }
 
 /* ── Figures ────────────────────────────────────────────── */
-:where([data-template='template-09']) .t9-impact {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  padding-bottom: max(12.75rem, 17vw);
-  background: var(--t9-bg);
-}
-
-:where([data-template='template-09']) .t9-scape {
-  --tone: var(--t9-on);
-  --shift: calc(var(--t9-p, 0.5) - 0.5);
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
-
-:where([data-template='template-09']) .t9-scape svg {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: max(100%, 1200px);
-  overflow: visible;
-  translate: -50% 0;
-}
-
-:where([data-template='template-09']) .t9-scape__sun {
-  fill: var(--t9-accent);
-  translate: 0 calc(var(--shift) * -56px);
-}
-
-:where([data-template='template-09']) .t9-scape__far {
-  fill: color-mix(in srgb, var(--tone) 7%, var(--t9-bg));
-  translate: 0 calc(var(--shift) * 110px);
-}
-
-:where([data-template='template-09']) .t9-scape__near {
-  fill: color-mix(in srgb, var(--tone) 13%, var(--t9-bg));
-  translate: 0 calc(var(--shift) * 60px);
-}
-
-:where([data-template='template-09']) .t9-scape__village {
-  fill: color-mix(in srgb, var(--t9-deep) 62%, var(--t9-bg));
-  translate: calc(var(--shift) * -50px) calc(var(--shift) * 26px);
-}
-
-:where([data-template='template-09']) .t9-scape__village .is-wall {
-  fill: color-mix(in srgb, var(--tone) 24%, var(--t9-bg));
-}
-
-:where([data-template='template-09']) .t9-scape__trunk {
-  fill: none;
-  stroke: color-mix(in srgb, var(--t9-deep) 62%, var(--t9-bg));
-  stroke-width: 5;
-  stroke-linecap: round;
-}
-
-:where([data-template='template-09']) .t9-scape .is-roof {
-  fill: var(--t9-deep);
-}
-
-:where([data-template='template-09']) .t9-scape .is-light {
-  fill: var(--t9-accent);
-}
-
-:where([data-template='template-09']) .t9-scape__school .is-wall {
-  fill: color-mix(in srgb, var(--tone) 62%, var(--t9-bg));
-}
-
-:where([data-template='template-09']) .t9-scape__school .is-front {
-  fill: color-mix(in srgb, var(--tone) 84%, var(--t9-bg));
-}
-
-:where([data-template='template-09']) .t9-scape__school .is-tree {
-  fill: color-mix(in srgb, var(--t9-deep) 62%, var(--t9-bg));
-}
-
-:where([data-template='template-09']) .t9-scape__pole {
-  fill: none;
-  stroke: var(--tone);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-}
-
-:where([data-template='template-09']) .t9-scape__road {
-  fill: var(--t9-deep);
-}
-
-:where([data-template='template-09']) .t9-scape__lane {
-  fill: none;
-  stroke: color-mix(in srgb, var(--tone) 38%, var(--t9-deep));
-  stroke-width: 2.5;
-  stroke-dasharray: 26 20;
-}
-
-:where([data-template='template-09']) .t9-scape__bus {
-  translate: calc(210px + var(--shift) * 760px) 0;
-}
-
-:where([data-template='template-09']) .t9-scape__bus .is-body {
-  fill: var(--t9-accent);
-}
-
-:where([data-template='template-09']) .t9-scape__bus .is-pane {
-  fill: var(--t9-deep);
-}
-
-:where([data-template='template-09']) .t9-scape__bus .is-wheel {
-  fill: var(--t9-deep);
-  stroke: var(--tone);
-  stroke-width: 3;
-}
-
 :where([data-template='template-09']) .t9-figures {
   display: grid;
   grid-template-columns: repeat(var(--t9-n, 4), minmax(0, 1fr));
@@ -2980,5 +2868,62 @@ html.lenis body {
 @media (prefers-reduced-motion: reduce) {
   :where([data-template='template-09']) :is(.t9-mobile__list > li, .t9-dialog[open]) {
     animation: none;
+  }
+}
+
+/* ── Circulars banner art ───────────────────────────────── */
+:where([data-template='template-09']) .t9-banner__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(34rem, 50%);
+  align-items: end;
+  gap: 2rem clamp(2rem, 5vw, 4rem);
+}
+
+:where([data-template='template-09']) .t9-banner__grid > .t9-banner__copy {
+  align-self: center;
+}
+
+:where([data-template='template-09']) .t9-art {
+  display: block;
+  width: 100%;
+}
+
+:where([data-template='template-09']) .t9-art .is-primary {
+  fill: var(--t9-primary);
+}
+
+:where([data-template='template-09']) .t9-art .is-accent {
+  fill: var(--t9-accent);
+}
+
+:where([data-template='template-09']) .t9-art .is-paper {
+  fill: var(--t9-paper);
+}
+
+:where([data-template='template-09']) .t9-art .is-tint {
+  fill: color-mix(in srgb, var(--t9-primary) 32%, var(--t9-paper));
+}
+
+:where([data-template='template-09']) .t9-art .is-step {
+  fill: var(--t9-deep);
+}
+
+:where([data-template='template-09']) .t9-art .is-line {
+  fill: color-mix(in srgb, var(--t9-primary) 20%, var(--t9-paper));
+}
+
+:where([data-template='template-09']) .t9-art .t9-art__tick {
+  fill: none;
+  stroke: var(--t9-on-accent);
+  stroke-width: 3.5;
+}
+
+@media (max-width: 719px) {
+  :where([data-template='template-09']) .t9-banner__art {
+    display: none;
+  }
+
+  :where([data-template='template-09']) .t9-banner__grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -20,7 +20,7 @@ export default async function Contact(block: ContactBlock) {
   return (
     <section className="t2-section t2-screen" id="contact">
       <div className="t2-wrap">
-        <SectionTitle tagline="Contact us" heading={block.sectionHeading} description={block.sectionDescription} />
+        <SectionTitle heading={block.sectionHeading} description={block.sectionDescription} />
 
         <div className={`t2-contact ${form?.id ? '' : 't2-contact--solo'}`}>
           {items.length > 0 && (

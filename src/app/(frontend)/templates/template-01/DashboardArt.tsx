@@ -1,14 +1,8 @@
 import React from 'react'
 import Icon from './icons'
+import CollegeArt from './CollegeArt'
 import Reveal from './Reveal'
 
-const BARS = [
-  [34, 52, 44, 70, 88],
-  [60, 42, 66, 54, 78],
-  [28, 46, 64, 58, 92],
-  [50, 72, 40, 84, 66],
-]
-const TREND = 'M0 96C50 92 70 60 120 66s70 26 120-6 90-44 160-48'
 
 /** Records travelling from schools to the UDISE+ cloud. */
 function SyncPanel({ count, caption }: { count: number; caption?: string | null }) {
@@ -36,9 +30,8 @@ function SyncPanel({ count, caption }: { count: number; caption?: string | null 
 }
 
 export default function DashboardArt(props: any) {
-  const count = Math.max(1, Math.min(4, Number(props.chartCount) || 3))
-
   if (props.layoutVariant === 'syncStatusPanel') {
+    const count = Math.max(1, Math.min(4, Number(props.chartCount) || 3))
     return (
       <Reveal>
         <SyncPanel count={count} caption={props.syncFooterText} />
@@ -55,29 +48,7 @@ export default function DashboardArt(props: any) {
             <strong>{props.topBadgeValue}</strong>
           </p>
         )}
-        <div aria-hidden="true">
-          <div className="ed-dash__charts" style={{ gridTemplateColumns: `repeat(${count}, 1fr)` }}>
-            {BARS.slice(0, count).map((bars, i) => (
-              <svg key={i} viewBox="0 0 100 100" preserveAspectRatio="none">
-                {bars.map((height, j) => (
-                  <rect
-                    key={j}
-                    x={4 + j * 19}
-                    y={100 - height}
-                    width="13"
-                    height={height}
-                    className={j === bars.length - 1 ? 'is-peak' : undefined}
-                    style={{ animationDelay: `${300 + (i * 3 + j) * 60}ms` }}
-                  />
-                ))}
-              </svg>
-            ))}
-          </div>
-          <svg className="ed-dash__trend" viewBox="0 0 400 120" preserveAspectRatio="none">
-            <path d={`${TREND}v108H0Z`} className="ed-dash__area" />
-            <path d={TREND} className="ed-dash__line" />
-          </svg>
-        </div>
+        <CollegeArt />
       </div>
       {(props.bottomSummary || props.bottomChipPrimary) && (
         <div className="ed-dash__note">

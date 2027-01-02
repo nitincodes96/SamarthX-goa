@@ -1,9 +1,7 @@
 import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import type { CmsDocument } from '../../shared/cms'
-import { formatDate, ratioOf } from '../../shared/media'
-import { latestFirst } from '../../shared/archive-utils'
+import { ratioOf } from '../../shared/media'
 import { Steps } from '../Decor'
 import { Drift } from '../motion/Parallax'
 import Reveal from '../motion/Reveal'
@@ -23,15 +21,14 @@ function Crumbs({ title }: { title: string }) {
   )
 }
 
-/** Inner-page banner: breadcrumb, title and facts, with the steps standing on its lower edge. */
-export function PageHero({ title, children }: { title: string; children?: React.ReactNode }) {
+/** Inner-page banner: breadcrumb and title, with the steps standing on its lower edge. */
+export function PageHero({ title }: { title: string }) {
   return (
     <ScrollVar as="header" name="--t7-exit" start="top top" end="bottom top" className="t7-banner">
       <div className="t7-wrap t7-banner__grid">
         <Reveal immediate className="t7-banner__copy">
           <Crumbs title={title} />
           <h1 className="t7-h t7-h--page">{title}</h1>
-          {children}
         </Reveal>
         <Steps />
       </div>
@@ -88,28 +85,5 @@ export function AboutHero({ row, title, image }: {
         </div>
       </div>
     </ScrollVar>
-  )
-}
-
-/** Documents page: the banner with figures drawn from the documents themselves. */
-export function ArchiveHero({ title, documents }: { title: string; documents: CmsDocument[] }) {
-  const latest = latestFirst(documents).find((d) => d.file?.uploadedAt)?.file?.uploadedAt
-  return (
-    <PageHero title={title}>
-      <dl className="t7-facts">
-        <div>
-          <dt>Documents</dt>
-          <dd>{documents.length}</dd>
-        </div>
-        {latest && (
-          <div>
-            <dt>Last updated</dt>
-            <dd>
-              <time dateTime={latest}>{formatDate(latest)}</time>
-            </dd>
-          </div>
-        )}
-      </dl>
-    </PageHero>
   )
 }

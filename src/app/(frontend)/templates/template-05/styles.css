@@ -2172,40 +2172,6 @@ html.lenis body {
   font-size: 0.8125rem;
 }
 
-:where([data-template="template-05"]) .t5-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-:where([data-template="template-05"]) .t5-facts > div {
-  padding: 1rem 1.5rem;
-  border-radius: var(--t5-r);
-  background: var(--t5-paper);
-}
-
-:where([data-template="template-05"]) .t5-facts > div:first-child {
-  background: var(--t5-primary);
-  color: var(--t5-on);
-}
-
-:where([data-template="template-05"]) .t5-facts dt {
-  color: var(--t5-body);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  text-transform: uppercase;
-}
-
-:where([data-template="template-05"]) .t5-facts dd {
-  color: var(--t5-text);
-  font-size: 1.5rem;
-  font-weight: 600;
-}
-
-:where([data-template="template-05"]) .t5-facts > div:first-child :is(dt, dd) {
-  color: var(--t5-on);
-}
-
 /* ── Flexible rows ──────────────────────────────────────── */
 :where([data-template="template-05"]) .t5-flex__grid {
   display: grid;
